@@ -1,0 +1,10 @@
+node_modules/
+.dist/
+dist/
+.vercel/
+.env*
+*.sqlite*
+*.log
+/launcher.js
+/face-preview.js
+/assets/models/thaw/light/

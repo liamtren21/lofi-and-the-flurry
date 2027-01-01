@@ -1,0 +1,141 @@
+.cc-title {
+  position: absolute; inset: 0; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  gap: 20px;
+  padding: max(16px, calc(env(safe-area-inset-top) + 18px)) max(20px, env(safe-area-inset-right)) max(20px, calc(env(safe-area-inset-bottom) + 14px)) max(20px, env(safe-area-inset-left));
+  pointer-events: none; text-align: center;
+  overflow-y: auto; overscroll-behavior: contain;
+  background:
+    radial-gradient(130% 58% at 50% 0%, rgba(5, 5, 9, 0.88) 0%, rgba(5, 5, 9, 0.48) 55%, rgba(5, 5, 9, 0) 100%),
+    radial-gradient(130% 38% at 50% 100%, rgba(5, 5, 9, 0.9) 0%, rgba(5, 5, 9, 0.55) 50%, rgba(5, 5, 9, 0) 100%);
+}
+.cc-title[data-leaving='true'] { animation: cc-fade-out 0.5s ease both; }
+.cc-title[data-active='true'] { pointer-events: auto; }
+/*
+ * No presses while it leaves or before it arrives. (With `#ui-container`: the theme's buttons take presses from a rule
+ * that outranked a plain `.cc-title …` one, so a medallion tapped in the half second after PLAY opened its page over
+ * the running hour; Oct 15 2026 review.)
+ */
+#ui-container .cc-title[data-leaving='true'] .ui-button, #ui-container .cc-title:not([data-active='true']) .ui-button { pointer-events: none; }
+/* Its speaker: the HUD's round medallion in the same top right corner (hud.css \`.cc-hud-corner\`), only while it takes presses. */
+.cc-title .cc-title-corner { pointer-events: none; }
+.cc-title[data-active='true'] .cc-title-corner { pointer-events: auto; }
+.cc-title-top { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
+
+/* Keep the wordmark's transparent margins inside the responsive title box. */
+.cc-logo { position: relative; width: min(610px, calc(100vw - 40px), 64vh); aspect-ratio: 3 / 2; line-height: 0; }
+.cc-logo-art { position: absolute; inset: 0; display: block; }
+.cc-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/*
+ * The candle's flame on the logo's L burns (Oct 12 2026, Ricardo: "Could we have the flame on the logo animated?"): cut
+ * out of the wordmark by `scripts/ui/split-logo-flame.py` (it prints this box; run it again when the logo changes) and
+ * laid back where it was, swaying from its wick, licking up and down, flickering, with a soft glow breathing round it.
+ */
+.cc-logo .cc-logo-flame { position: absolute; left: 66.536%; top: 2.539%; width: 5.859%; height: 14.844%; pointer-events: none; }
+.cc-logo .cc-logo-flame img { position: relative; transform-origin: 50% 94%; }
+.cc-logo .cc-logo-flame::before {
+  content: ''; position: absolute; left: -110%; right: -110%; top: -25%; bottom: -35%;
+  background: radial-gradient(closest-side, rgba(255, 176, 70, 0.34), rgba(255, 140, 40, 0.12) 55%, rgba(255, 120, 30, 0) 100%);
+  opacity: 0.8;
+}
+.cc-title-bottom { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.cc-title-actions { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; max-width: 100%; }
+.cc-title-actions > div { max-width: 100%; }
+.cc-title-actions [data-title-play] { display: flex; justify-content: center; }
+/* The quieter actions under PLAY: the shared medallions (`.cc-tiles` in theme.css). */
+.cc-title-tiles { margin-top: 6px; }
+#ui-container .cc-title .ui-button { max-width: 100%; font-size: 14px; padding: 11px 22px 10px; white-space: normal; }
+#ui-container .cc-title [data-title-play] .ui-button { font-size: clamp(21px, 2.6vw, 26px); padding: 19px 66px 18px; }
+/*
+ * The player's record, quietly under the medallions (Oct 15 2026, Ricardo: the line over PLAY was "strange and
+ * cramped"): a Wick and the biggest crew brought home, and once won a sunrise and the Heart Lantern home, each kept
+ * whole (on a narrow screen one under the other; a separator would lead the second line).
+ */
+.cc-title-record {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 24px; margin-top: 2px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); text-shadow: var(--lift);
+}
+.cc-title-record[hidden], .cc-title-record-item[hidden] { display: none; }
+.cc-title-record-item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.cc-title-record b { font-size: 16px; letter-spacing: 0.02em; color: var(--gold-bright); text-shadow: 0 1px 2px rgba(20, 8, 2, 0.9), 0 0 10px rgba(255, 160, 60, 0.5); }
+.cc-title-record .cc-art-wick { width: 13px; height: 17px; filter: drop-shadow(0 0 4px rgba(255, 160, 60, 0.55)); }
+.cc-title-record-icon { display: block; width: 17px; height: 17px; color: var(--gold); }
+.cc-title-record-icon svg { display: block; width: 100%; height: 100%; }
+
+/* Start with the presented title, after loading; removing data-active stops every logo animation. */
+.cc-title[data-active='true'][data-ready='true'] { animation: cc-fade-in 0.6s ease both; }
+.cc-title[data-active='true'][data-ready='true'] .cc-logo { animation: cc-logo-arrive 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.cc-title[data-active='true'][data-ready='true'] .cc-logo-art { animation: cc-logo-drift 8s 1.2s ease-in-out infinite; }
+.cc-title[data-active='true'][data-ready='true'] .cc-logo-flame img { animation: cc-flame-sway 2.7s ease-in-out infinite, cc-flame-lick 1.13s ease-in-out infinite, cc-flame-flicker 1.9s linear infinite; }
+.cc-title[data-active='true'][data-ready='true'] .cc-logo-flame::before { animation: cc-flame-glow 2.3s ease-in-out infinite; }
+.cc-title[data-active='true'][data-ready='true'] .cc-title-bottom { animation: cc-rise-in 0.7s 0.32s ease both; }
+
+@keyframes cc-logo-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(0.975); filter: blur(14px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: none; }
+}
+@keyframes cc-logo-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 600px) {
+  .cc-title { gap: 16px; }
+  #ui-container .cc-title [data-title-play] .ui-button { font-size: 19px; }
+  .cc-title-tiles { gap: 8px 8px; }
+  #ui-container .cc .cc-title-tiles .ui-button.ui-button { --size: 46px; font-size: 9.5px; letter-spacing: 0.12em; gap: 6px; }
+  #ui-container .cc .cc-title-tiles .ui-button .ui-button-icon svg { width: 23px; height: 23px; }
+  .cc-title-top { gap: 6px; }
+  .cc-title-bottom { gap: 10px; }
+}
+@media (max-height: 650px) {
+  .cc-title { padding-top: max(10px, env(safe-area-inset-top)); gap: 12px; }
+  .cc-logo { width: min(480px, calc(100vw - 40px), 55vh); }
+  .cc-title-top { gap: 4px; }
+  .cc-title-bottom { gap: 9px; }
+}
+/* Landscape phones keep a useful logo size and leave room for every menu action. */
+@media (max-height: 540px) and (min-aspect-ratio: 6/5) {
+  .cc-title {
+    flex-direction: row; justify-content: space-evenly; gap: 24px;
+    padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom));
+    background: linear-gradient(90deg, rgba(5, 5, 9, 0.7), rgba(5, 5, 9, 0.22) 50%, rgba(5, 5, 9, 0.7));
+  }
+  .cc-title-top { flex: 1; min-width: 0; }
+  .cc-logo { width: min(100%, 470px, 86vh); }
+  .cc-title-bottom { width: 43%; max-width: 380px; flex: none; }
+  .cc-title-actions { gap: 12px 8px; }
+  /* (CONTINUE · HOUR n on one line, and the five medallions in one row, in the 43% the column has.) */
+  #ui-container .cc-title [data-title-play] .ui-button { --tip: 14px; font-size: 16px; letter-spacing: 0.16em; padding: 13px 34px 12px; white-space: nowrap; }
+  .cc-title-tiles { flex-wrap: nowrap; gap: 6px; }
+  #ui-container .cc .cc-title-tiles .ui-button.ui-button { --size: 42px; gap: 5px; font-size: 9px; letter-spacing: 0.1em; }
+  #ui-container .cc .cc-title-tiles .ui-button .ui-button-icon svg { width: 21px; height: 21px; }
+}
+/*
+ * Wide screens (Oct 12 2026, Ricardo: "the logo left and the scene on the right"): the logo and the menu stand in one
+ * column on the left over a dusk that fades out toward the middle, and the camera's picture slides right
+ * (`FollowCamera.lensShift`, `TITLE_SHIFT`). Keep this query the same as `WIDE_TITLE` in `title.ts`.
+ */
+@media (min-aspect-ratio: 3/2) and (min-width: 960px) and (min-height: 541px) {
+  .cc-title {
+    justify-content: center; align-items: flex-start; gap: clamp(14px, 3.4vh, 34px);
+    padding-left: max(4.5vw, env(safe-area-inset-left));
+    background:
+      linear-gradient(90deg, rgba(5, 5, 9, 0.9) 0%, rgba(5, 5, 9, 0.72) 26%, rgba(5, 5, 9, 0.3) 44%, rgba(5, 5, 9, 0) 60%),
+      radial-gradient(70% 40% at 0% 100%, rgba(5, 5, 9, 0.6) 0%, rgba(5, 5, 9, 0) 100%);
+  }
+  .cc-title-top, .cc-title-bottom { width: min(38vw, 640px); }
+  .cc-logo { width: min(100%, 600px, 62vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-title, .cc-title .cc-logo, .cc-title .cc-logo-art, .cc-title .cc-title-bottom,
+  .cc-title .cc-logo-flame img, .cc-title .cc-logo-flame::before { animation: none !important; }
+  .cc-title[data-leaving='true'] { opacity: 0; }
+}
+
+/* The boot wordmark has already arrived. Do not replay its blur entrance. */
+.cc-title[data-handoff][data-active=true]:not([data-leaving=true]),
+.cc-title[data-handoff][data-active=true] .cc-logo{animation:none}
+.cc-title[data-handoff][data-active=true] :is(.cc-title-bottom,.cc-title-corner){animation:menu-unfold .62s .12s ease-out both}
+@keyframes menu-unfold{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cc-title[data-handoff][data-active=true] :is(.cc-title-bottom,.cc-title-corner){animation:none}}

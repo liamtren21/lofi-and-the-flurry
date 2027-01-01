@@ -1,0 +1,71 @@
+/* Cutscenes: letterbox bars that slide in, a fade to black, the opening's title and a hold-to-skip ring. */
+.cc-cinema { position: absolute; inset: 0; z-index: 5; pointer-events: none; --bars: 0; --bar: min(11.5vh, 112px); }
+.cc-cinema-fade { position: absolute; inset: 0; background: #050307; opacity: 0; }
+.cc-cinema-bar { position: absolute; left: 0; right: 0; height: calc(var(--bar) + 2px); background: #030204; will-change: transform; }
+.cc-cinema-bar-top { top: 0; transform: translateY(calc((var(--bars) - 1) * 100%)); }
+.cc-cinema-bar-bottom { bottom: 0; transform: translateY(calc((1 - var(--bars)) * 100%)); }
+/*
+ * The opening's title (Oct 12 2026): the new logo burning in out of the dark (`LogoBurn`: a fire front closing on the
+ * candle on its L, whose flame then catches, `data-flame`), holding, then wordmark, flame and kicker going out together
+ * through a blur before the yard fades up (Oct 13 2026, Ricardo: the flame and the kicker lingered over the yard).
+ * `data-stage`: off, burn (the canvas), reveal (no WebGL2: the image comes up through a blur), full (the image). The
+ * flame's box is `split-logo-flame.py`'s (as `.cc-logo-flame`).
+ */
+.cc-cinema-logo { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); width: min(74vw, 860px, 118vh); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.cc-cinema-logo-kicker { font-size: clamp(11px, 1.2vw, 14px); letter-spacing: 0.7em; text-indent: 0.7em; color: rgba(246, 231, 200, 0.72); opacity: 0; filter: blur(8px); transition: opacity 1.2s ease, filter 1.4s ease; }
+.cc-cinema-logo-mark { position: relative; width: 100%; aspect-ratio: 3 / 2; }
+.cc-cinema-logo-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; filter: blur(14px); transition: opacity 1.3s ease, filter 1.5s ease; }
+.cc-cinema-logo-burn { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.cc-cinema-logo[data-stage='burn'] .cc-cinema-logo-burn { display: block; }
+/* (Taking over from the burn's last frame, the image is there at once: they match.) */
+.cc-cinema-logo[data-stage='full'] .cc-cinema-logo-art { opacity: 1; filter: none; transition: none; }
+.cc-cinema-logo[data-stage='reveal'] .cc-cinema-logo-art { opacity: 1; filter: none; transition: opacity 2.2s ease, filter 2.6s ease; }
+.cc-cinema-logo[data-flame='lit'] .cc-cinema-logo-kicker { opacity: 1; filter: none; }
+.cc-cinema-logo[data-flame='lit'] .cc-cinema-logo-mark::after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  mask:url('@project/assets/ui/candle/branding/kottar.png') center/contain no-repeat;
+  clip-path:ellipse(4.37% 13.1% at 29.17% 44.2%); background:#ffeb62;
+  animation:starBreath 4s ease-in-out infinite;
+}
+@media(prefers-reduced-motion:reduce){.cc-cinema-logo[data-flame='lit'] .cc-cinema-logo-mark::after{animation:none}}
+.cc-cinema-skip {
+  position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: max(calc(var(--bar) * 0.5 - 15px), calc(env(safe-area-inset-bottom) + 12px));
+  display: flex; align-items: center; gap: 9px; font-size: 13px; letter-spacing: 0.6px; color: rgba(246, 231, 200, 0.82);
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.cc-cinema-skip[data-visible='true'] { opacity: 1; }
+.cc-cinema-skip kbd[hidden] { display: none; }
+.cc-cinema-ring { width: 30px; height: 30px; transform: rotate(-90deg); }
+.cc-cinema-ring circle { fill: none; stroke-width: 3; }
+.cc-cinema-ring-track { stroke: rgba(246, 231, 200, 0.22); }
+.cc-cinema-ring-fill { stroke: var(--flame); stroke-linecap: round; stroke-dasharray: 94.25; stroke-dashoffset: 94.25; filter: drop-shadow(0 0 4px rgba(255, 160, 60, 0.7)); }
+@media (max-width: 760px) {
+  .cc-cinema { --bar: min(7vh, 64px); }
+  .cc-cinema-skip { bottom: auto; top: max(14px, calc(env(safe-area-inset-top) + 8px)); right: auto; left: max(14px, env(safe-area-inset-left)); }
+}
+@media (max-height: 520px) { .cc-cinema { --bar: min(9vh, 40px); } }
+
+/*
+ * The credits roll (Oct 14 2026, Ricardo: after the ending "fade into a proper credits roll with some shots/frames of
+ * ingame gameplay and cinematics with a slow roll of names"): over the dawn's own slow shots (`creditsScene`), the
+ * names roll up a column on the left, softly shaded behind for reading (no panel: the shade has no edge), and frames
+ * of the player's own night (`Director`'s album) cross-fade on the right, soft-edged, drifting slowly. The roll's
+ * position is set from the scene's clock (`CinemaScreen.setCredits`), so it pauses and skips with it.
+ */
+.cc-cinema-credits {position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;background:rgba(28,13,42,.17);transition:opacity .65s ease}
+.cc-cinema-credits[data-shown='true'] {opacity:1}
+.cc-cinema-credits img {display:block;width:min(69vw,138vh,1100px);height:auto;filter:drop-shadow(0 .45vh .75vh rgba(57,13,19,.45))}
+.cc-cinema-skip {
+  font: inherit; font-size: 15px; color: #fff2cc; cursor: pointer;
+  background: #472633ef; border: 1px solid #ffdc9d; border-radius: 24px;
+  padding: 5px 15px 5px 7px; box-shadow: 0 3px 9px #24122666;
+  pointer-events:none; visibility:hidden; touch-action:manipulation;
+}
+.cc-cinema-skip[data-visible='true'] { pointer-events:auto; visibility:visible; }
+.cc-cinema-skip:hover,.cc-cinema-skip:focus-visible { background:#913332; outline:2px solid #ffe7af; }
+.cc-cinema-skip kbd {font:inherit;font-size:11px;opacity:.8}
+
+@media (max-width:1050px) {
+  .cc-cinema-skip { top:max(7px,env(safe-area-inset-top));bottom:auto;left:max(12px,env(safe-area-inset-left));right:auto;padding:3px 10px 3px 6px;font-size:13px; }
+  .cc-cinema-skip .cc-cinema-ring {width:22px;height:22px}
+}

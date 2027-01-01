@@ -1,0 +1,55 @@
+/*
+ * Under every other screen, always (Oct 15 2026 review): the screens land in #ui-container in the order their templates
+ * load, which changes from run to run, and those without a z-index paint in that order, so the vignette's dark edges
+ * (up to 0.95 after the bell) could lie over the HUD, the touch buttons or the report. The container is a stacking
+ * context (z-index 1000), so -1 keeps the overlay over the night and under the rest.
+ */
+.cc-overlay { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+/* The artwork contains all the trim. Its paper centre sits just below the midpoint. */
+.cc-overlay .cc-card {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(96vw,112vh,584px); aspect-ratio:2; container-type:inline-size;
+  background:url('@project/assets/ui/candle/kottar-hour-frame.png') center / contain no-repeat;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; opacity:0; transition:opacity .3s ease;
+}
+.cc-overlay .cc-card[data-compact='false'] { width:min(98vw,134vh,620px); }
+.cc-overlay .cc-card[data-visible='true'] { opacity:1; transition-duration:.45s; }
+.cc-overlay .cc-card > * {
+  position:relative; top:2.3cqw; width:76%; margin:0;
+  text-shadow:none; letter-spacing:normal; text-indent:0; line-height:1.08;
+}
+.cc-overlay .cc-card .cc-card-kicker {
+  color:#844127; font-size:2.55cqw; letter-spacing:.13em; font-weight:700;
+}
+.cc-overlay .cc-card .cc-card-title {
+  color:#972633; font-size:6.1cqw; font-weight:700; margin:.55cqw 0;
+}
+.cc-overlay .cc-card[data-compact='true'] .cc-card-title { font-size:9.2cqw; }
+.cc-overlay .cc-card[data-long='true'] .cc-card-title { font-size:5.65cqw; }
+.cc-overlay .cc-card .cc-card-sub { color:#53332a; font-size:3.28cqw; text-wrap:balance; line-height:1.12; font-weight:500; }
+.cc-card-sub:empty { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .cc-card[data-visible='true'] .cc-card-title { animation:cc-hour-arrive .48s ease-out both; }
+  @keyframes cc-hour-arrive { from {opacity:0;translate:0 .12em} to {opacity:1;translate:0 0} }
+}
+/* A warning over the view: ember words between two hairlines, no box. */
+.cc-toast {
+  position: absolute; left: 50%; top: max(96px, calc(env(safe-area-inset-top) + 90px)); transform: translate(-50%, -10px);
+  display: flex; align-items: center; gap: 14px; max-width: min(92vw, 720px); text-align: center; white-space: nowrap;
+  font-size: clamp(16px, 2.4vw, 21px); font-weight: 700; letter-spacing: 0.06em; color: #ffb79a;
+  text-shadow: 0 1px 2px rgba(20, 4, 2, 0.95), 0 0 16px rgba(255, 60, 30, 0.75), 0 0 34px rgba(0, 0, 0, 0.6);
+  opacity: 0; filter: blur(8px); transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+}
+.cc-toast::before, .cc-toast::after { content: ''; flex: none; width: clamp(28px, 6vw, 70px); height: 1px; background: linear-gradient(90deg, rgba(255, 110, 70, 0), rgba(255, 110, 70, 0.75)); }
+.cc-toast::after { transform: scaleX(-1); }
+.cc-toast[data-visible='true'] { opacity: 1; transform: translate(-50%, 0); filter: none; }
+/* Darkness creeping in from the edges: deepens at midnight and when the Gloam hunts. */
+.cc-vignette {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease;
+  background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.55) 80%, rgba(0, 0, 0, 0.92) 100%);
+}
+@media (max-width: 560px) {
+  .cc-toast { top: max(150px, calc(env(safe-area-inset-top) + 140px)); white-space: normal; gap: 10px; }
+  .cc-toast::before, .cc-toast::after { width: 22px; }
+}

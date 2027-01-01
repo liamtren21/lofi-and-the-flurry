@@ -1,0 +1,65 @@
+.cc-story { position: absolute; inset: 0; pointer-events: none; }
+.cc-story [hidden] { display: none !important; }
+.cc-story-chapter { position: absolute; top: max(24px, env(safe-area-inset-top)); left: max(28px, env(safe-area-inset-left)); text-shadow: 0 2px 12px #071020; transition: opacity 0.6s ease; }
+.cc-story-chapter small { color: var(--gold); opacity: 0.82; letter-spacing: 0.42em; font-size: 11px; font-weight: 700; }
+.cc-story-chapter h2 { color: var(--gold-bright); font-size: 27px; font-weight: 600; margin-top: 4px; letter-spacing: 0.02em; text-shadow: 0 0 16px rgba(255, 160, 60, 0.4), var(--lift); }
+.cc-story-skip { position: absolute; top: max(25px, env(safe-area-inset-top)); right: max(136px, calc(env(safe-area-inset-right) + 128px)); transition: opacity 0.4s ease; }
+#ui-container .cc-story-skip .ui-button { font-size: 13px; padding: 12px 16px; min-height: 42px; }
+/*
+ * The lesson: what to do now, at the top of the view in the middle (Oct 11 2026: centred, with the keys to press in the
+ * HUD's prompt below the Keeper). No card: the words over a soft pool of shadow (as Granny's subtitles have), a gold
+ * hairline under the lesson's number.
+ */
+.cc-story-goal {
+  position: absolute; left: 50%; top: max(84px, calc(env(safe-area-inset-top) + 74px));
+  width: min(560px, 62vw); padding: 4px 4px 2px; text-align: center; text-shadow: var(--lift);
+  opacity: 0; transform: translate(-50%, -10px); filter: blur(8px); transition: opacity 0.5s ease, transform 0.5s ease, filter 0.45s ease;
+}
+.cc-story-goal::before {
+  content: ''; position: absolute; inset: -34px -60px -30px -50px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5, 4, 9, 0.62), rgba(5, 4, 9, 0.34) 60%, rgba(5, 4, 9, 0));
+}
+.cc-story-goal[data-visible='true'] { opacity: 1; transform: translateX(-50%); filter: none; }
+.cc-story-goal[data-fresh='true'] .cc-story-objective { animation: cc-goal-glow 1.6s ease; }
+@keyframes cc-goal-glow { 0%, 100% { text-shadow: var(--lift); } 30% { text-shadow: 0 1px 2px rgba(20, 8, 2, 0.9), 0 0 22px rgba(255, 170, 70, 0.85); } }
+.cc-story-goal-head { position: relative; display: flex; justify-content: center; align-items: center; gap: 9px; padding-bottom: 9px; }
+.cc-story-goal-head::after { content: ''; position: absolute; left: 15%; right: 15%; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(241, 200, 121, 0), var(--gold-line), rgba(241, 200, 121, 0)); }
+.cc-story-goal-head .cc-art-icon { width: 18px; height: 24px; filter: drop-shadow(0 0 5px rgba(255, 160, 60, 0.45)); }
+.cc-story-goal-head span:last-child { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase; }
+.cc-story-objective { margin-top: 9px; font-size: 24px; color: var(--ink); line-height: 1.25; }
+.cc-story-hint { margin-top: 7px; color: var(--ink-dim); font-size: 14px; line-height: 1.4; }
+.cc-story-hint:empty { display: none; }
+.cc-story[data-cinematic='true'] .cc-story-chapter, .cc-story[data-cinematic='true'] .cc-story-target { opacity: 0; }
+/* Hidden, and out of reach: an invisible button must not take a tap meant as a skip hold. */
+.cc-story[data-cinematic='true'] .cc-story-skip { opacity: 0; visibility: hidden; }
+.cc-story[data-cinematic='true'] .cc-story-goal { opacity: 0; transform: translate(-50%, -10px); }
+/* The marker over what the lesson means: its name in gold, a hairline down to a small glowing diamond. */
+.cc-story-target {
+  position: absolute; transform: translate(-50%, -100%); max-width: 200px; padding: 0 4px 22px; text-align: center;
+  color: var(--gold-bright); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-shadow: 0 1px 2px rgba(4, 3, 8, 0.95), 0 0 12px rgba(4, 3, 8, 0.9), 0 0 18px rgba(255, 160, 60, 0.35);
+  transition: opacity 0.4s ease;
+}
+.cc-story-target::before { content: ''; position: absolute; left: 50%; bottom: 7px; width: 1px; height: 12px; background: linear-gradient(180deg, rgba(241, 200, 121, 0), var(--gold)); }
+.cc-story-target::after { content: ''; position: absolute; left: calc(50% - 3.5px); bottom: 0; width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold); box-shadow: 0 0 10px rgba(255, 175, 80, 0.95); }
+.cc-story-target[data-offscreen='true'] { opacity: 0.8; }
+.cc-story-target[data-offscreen='true']::after { background: none; border: 1px solid var(--gold); }
+@media (max-width: 760px) {
+  .cc-story-chapter { top: max(17px, env(safe-area-inset-top)); left: 18px; }
+  .cc-story-chapter h2 { font-size: 22px; }
+  .cc-story-chapter small { font-size: 10px; }
+  .cc-story-skip { top: max(63px, calc(env(safe-area-inset-top) + 52px)); right: 18px; }
+  .cc-story-goal { top: max(108px, calc(env(safe-area-inset-top) + 96px)); bottom: auto; left: 50%; width: calc(100% - 36px); transform: translate(-50%, -10px); padding: 4px 6px 2px; }
+  .cc-story-goal::before { inset: -26px -18px -24px; }
+  .cc-story-goal[data-visible='true'] { transform: translateX(-50%); }
+  .cc-story[data-cinematic='true'] .cc-story-goal { transform: translate(-50%, -10px); }
+  .cc-story-objective { font-size: 16px; }
+  .cc-story-hint { font-size: 12px; }
+}
+@media (max-height: 520px) {
+  .cc-story-chapter { top: 12px; left: 18px; }
+  .cc-story-chapter h2 { font-size: 20px; }
+  .cc-story-skip { top: 18px; right: 127px; }
+  .cc-story-goal { width: min(360px, 44vw); padding: 2px 4px; }
+  .cc-story-objective { font-size: 14px; margin-top: 6px; }
+  .cc-story-hint { font-size: 11px; }
+}

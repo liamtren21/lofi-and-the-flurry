@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>
+    // Isolate the gallery frame before any preferences or saves are read.
+    if(parent!==window && new URLSearchParams(location.search).get('screening')==='1'){
+      const cache=new Map();
+      Object.defineProperty(window,'localStorage',{value:{
+        getItem:k=>cache.get(k)??null,setItem:(k,v)=>cache.set(k,String(v)),
+        removeItem:k=>cache.delete(k),clear:()=>cache.clear()
+      }});
+    }
+    </script><script type="importmap">{"imports":{"@gnsx/genesys.js":"/node_modules/@gnsx/genesys.js/dist/genesys.min.mjs"}}</script>
+    <link rel="icon" href="data:,"><link rel="icon" href="data:,"><link rel="icon" href="data:,"><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lofi &amp; The Flurry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        #game-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <script type="module">
+        import { launchGame } from './launcher.js?v=tree-delivery-2';
+        launchGame();
+    </script>
+</body>
+</html>
+

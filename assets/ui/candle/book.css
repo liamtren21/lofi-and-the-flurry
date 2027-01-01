@@ -1,0 +1,59 @@
+.cc.cc-book { position:absolute; inset:0; z-index:11; pointer-events:auto }
+.cc-book-body { position:absolute; inset:0; padding:2vmin; overflow:auto; display:flex; overscroll-behavior:contain }
+.cc.cc-book[data-book] .cc-book-inner {
+ position:relative; margin:auto; width:min(1080px,100%); box-sizing:border-box; text-align:center;
+ display:flex; flex-direction:column; gap:clamp(6px,1.35vh,15px); align-items:center; justify-content:center;
+ color:#562f28; padding:clamp(34px,6vh,68px) 6% clamp(38px,7vh,76px);
+ background:url('@project/assets/ui/candle/branding/memories.png') center/100% 100% no-repeat;
+ border:0; border-image:none; outline:none; border-radius:15px; box-shadow:0 12px 55px #110c25a1;
+}
+.cc-book[data-book] :is(p,h2) { margin:0; text-shadow:none; color:inherit }
+.cc-book[data-book] .cc-kicker { font-size:12px; letter-spacing:.2em; color:#326151 }
+.cc-book[data-book] .cc-book-title { color:#98242c; font-size:clamp(26px,5vh,52px); line-height:1; letter-spacing:0; text-indent:0; text-shadow:0 2px #fff8df }
+.cc-book[data-book] .cc-book-count {color:#31604b; font-size:17px}
+.cc-book-tip {font-size:clamp(13px,1.8vh,17px); max-width:80%}
+.memory-tabs {display:flex; justify-content:center; gap:6px; flex-wrap:wrap; width:100%}
+.memory-tabs button {color:#643628; background:#ffeac7; border:1px dashed #b27655; border-radius:13px; padding:7px 10px; font:inherit; font-size:clamp(12px,1.5vh,16px); cursor:pointer}
+.memory-tabs button[aria-pressed=true] {background:#226154; color:#ffefce; border-color:#226154}
+.cc-book[data-book] .cc-book-pages {width:min(100%,720px); display:block}
+.cc-book[data-book] .cc-book-area {background:none; padding:0; border:0; animation:none}
+.cc-book-area[hidden],.cc-book-area-name {display:none}
+.cc-book-row {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; padding-block:10px}
+.cc-sticker {margin:0; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer}
+.cc-sticker figcaption {font-size:clamp(11px,1.75vh,16px); line-height:1.1}
+.cc-book[data-book] .cc-sticker .cc-sticker-art,.cc-book[data-book] .cc-sticker:not([data-found=true]) .cc-sticker-art {
+ display:grid; place-items:center; width:min(13vw,11vh,106px); height:min(13vw,11vh,106px); border-radius:50%;
+ color:#955639; background:#f4dbb8b5; outline:1px dashed #a26444; outline-offset:3px;
+ box-shadow:inset 0 2px 5px #80411a38,0 2px 1px #fff8df; border:0
+}
+.cc-sticker-art svg {width:52%;height:52%}
+.cc-sticker[data-found=true] svg {width:92%;height:92%; transform:rotate(var(--tilt))}
+.cc-book[data-book] .cc-sticker:is([aria-pressed=true],:focus-visible) .cc-sticker-art {outline:3px solid #ab3032; background:#fff3d8}
+.cc-book-reward {display:flex;align-items:center;justify-content:center;gap:8px}
+.cc-book-reward:before {content:'★'; font-size:25px; color:var(--charm-color); text-shadow:0 1px 3px #6f3224}
+#ui-container .cc-book[data-book] .cc-book-reward .ui-button.ui-button {background:#286251; color:#fff6dc; opacity:1; font-size:13px; padding:6px 14px; min-height:30px; border-radius:18px}
+#ui-container .cc-book[data-book] .cc-book-reward .ui-button.ui-button:disabled {background:#73493c}
+.memory-note {width:min(76%,600px); border-top:1px dashed #ab7452; padding-top:9px; min-height:4.4em; line-height:1.3; font-size:clamp(14px,2.1vh,20px)}
+.memory-note strong {color:#962833}
+.cc-book[data-book] .cc-book-actions {position:static; margin:0}
+@media(max-width:620px){
+ .cc.cc-book[data-book] .cc-book-inner {padding:55px 5%}
+ .cc-book-tip,.memory-note {width:96%;max-width:96%}
+ .memory-tabs button {padding:5px 6px}
+ .cc-book-row {gap:3px}
+}
+@media(max-height:520px) and (min-width:621px){
+ .cc-book[data-book] .cc-kicker {display:none}
+ .cc.cc-book[data-book] .cc-book-inner {padding:26px 5%; gap:4px}
+ .cc-book[data-book] .cc-book-actions {position:absolute;right:9%;top:6%}
+ .memory-tabs button {padding:4px}
+ .memory-note {min-height:3.8em}
+}
+@media(max-width:620px){
+ .cc.cc-book[data-book] .cc-book-inner {
+  background:none; border-image:url('@project/assets/ui/candle/branding/memories.png') 27% 18% fill / 88px 92px stretch;
+  padding:49px 5% 52px;
+ }
+ .cc-book[data-book] .cc-book-title {font-size:31px}
+ .cc-book[data-book] .memory-note {font-size:15px;min-height:5.4em}
+}

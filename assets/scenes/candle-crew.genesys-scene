@@ -1,0 +1,1 @@
+{"$root":{"$bc":"ENGINE.World","children":[{"$bc":"ENGINE.PlayerStart","children":{"$length":1},"name":"Hearth player start","nodeId":55096,"userData":{"objectFlags":6},"uuid":"candle-crew-player-start"}],"gameModeClass":null,"postProcessConfiguration":null,"settings":{},"uuid":"candle-crew-world"},"$version":3}

@@ -1,0 +1,870 @@
+/*
+ * Kottar shared theme: night palette, Baloo 2, the overlay veil, gold ornaments, buttons and motion.
+ * Loaded once by the CandleTheme component; every screen root carries the .cc class.
+ *
+ * The look (Oct 6 2026, Ricardo: menus "look too cartoony/out of style … a subtle faded overlay and no cards/panels and
+ * just the graphics, icons and type and buttons"): no boxes anywhere. A screen is a veil over the night (darker toward
+ * the edges, a breath of candle warmth in the middle), warm parchment lettering in Baloo 2 with wide tracking, thin
+ * gold hairlines that fade at their ends with a small diamond (`.cc-flourish`), and buttons as lantern tags with pointed
+ * ends (the only things on a screen with an edge, so nothing pressable reads as a heading): the main action a plaque of
+ * ember glass, every other action a slimmer tag of dark glass.
+ */
+@font-face {
+  font-family: 'KottarBaloo';
+  src: url('@project/assets/ui/fonts/Baloo2/Baloo2-Bold.ttf') format('truetype');
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: 'KottarBaloo';
+  src: url('@project/assets/ui/fonts/Baloo2/Baloo2-ExtraBold.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: block;
+}
+
+.cc {
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ink: #f7ecd6;
+  --ink-dim: rgba(247, 236, 214, 0.66);
+  --ink-faint: rgba(247, 236, 214, 0.4);
+  --gold: #f1c879;
+  --gold-bright: #ffe2a6;
+  --gold-line: rgba(241, 200, 121, 0.42);
+  --gold-faint: rgba(241, 200, 121, 0.16);
+  --flame: #ffb24d;
+  --danger: #ff7a5c;
+  /* Lettering over the night: a tight dark edge and a wide soft shadow, so it reads over anything without a box. */
+  --lift: 0 1px 2px rgba(4, 3, 8, 0.92), 0 0 18px rgba(4, 3, 8, 0.72);
+  font-family: 'KottarBaloo', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cc * { box-sizing: border-box; margin: 0; }
+/* Keep animated edges inside the game. Overflow must never scroll the host viewport after a resize or focus change. */
+#ui-container:has(.cc) { overflow: clip; }
+
+/* Shared, alpha-backed ImageGen artwork for counters and call controls. */
+.cc-art-icon { display: block; flex: none; background: center / contain no-repeat; }
+
+/* Collectible illustrations share the counters' candlelit materials; literal paths are found by Studio's packager. */
+.cc-keepsake-picture {
+  display: block; width: 100%; height: 100%; background: center / contain no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 8px rgba(255, 173, 78, 0.18));
+}
+.cc-keepsake-grannys-thimble { background-image: url('@project/assets/ui/candle/keepsakes/grannys-thimble-winter.webp'); }
+.cc-keepsake-lucky-acorn { background-image: url('@project/assets/ui/candle/keepsakes/lucky-acorn-winter.webp'); }
+.cc-keepsake-gnomes-red-cap { background-image: url('@project/assets/ui/candle/keepsakes/gnomes-red-cap-winter.webp'); }
+.cc-keepsake-toffee-apple { background-image: url('@project/assets/ui/candle/keepsakes/toffee-apple-winter.webp'); }
+.cc-keepsake-wishbone { background-image: url('@project/assets/ui/candle/keepsakes/wishbone-winter.webp'); }
+.cc-keepsake-sextons-key { background-image: url('@project/assets/ui/candle/keepsakes/sextons-key-winter.webp'); }
+.cc-keepsake-ravens-feather { background-image: url('@project/assets/ui/candle/keepsakes/ravens-feather-winter.webp'); }
+.cc-keepsake-page-of-hymns { background-image: url('@project/assets/ui/candle/keepsakes/page-of-hymns-winter.webp'); }
+.cc-keepsake-moth-brooch { background-image: url('@project/assets/ui/candle/keepsakes/moth-brooch-winter.webp'); }
+.cc-keepsake-ginger-star { background-image: url('@project/assets/ui/candle/keepsakes/ginger-star-winter.webp'); }
+.cc-keepsake-wishing-penny { background-image: url('@project/assets/ui/candle/keepsakes/wishing-penny-winter.webp'); }
+.cc-keepsake-buckets-bell { background-image: url('@project/assets/ui/candle/keepsakes/buckets-bell-winter.webp'); }
+.cc-keepsake-frog-princes-crown { background-image: url('@project/assets/ui/candle/keepsakes/frog-princes-crown-winter.webp'); }
+.cc-keepsake-silver-spoon { background-image: url('@project/assets/ui/candle/keepsakes/silver-spoon-winter.webp'); }
+.cc-keepsake-glass-marble { background-image: url('@project/assets/ui/candle/keepsakes/glass-marble-winter.webp'); }
+.cc-keepsake-golden-pear { background-image: url('@project/assets/ui/candle/keepsakes/golden-pear-winter.webp'); }
+.cc-keepsake-scarecrows-button { background-image: url('@project/assets/ui/candle/keepsakes/scarecrows-button-winter.webp'); }
+.cc-keepsake-bee-skep-charm { background-image: url('@project/assets/ui/candle/keepsakes/bee-skep-charm-winter.webp'); }
+.cc-keepsake-cider-cork { background-image: url('@project/assets/ui/candle/keepsakes/cider-cork-winter.webp'); }
+.cc-keepsake-mouses-mitten { background-image: url('@project/assets/ui/candle/keepsakes/mouses-mitten-winter.webp'); }
+.cc-keepsake-ferry-bell { background-image: url('@project/assets/ui/candle/keepsakes/ferry-bell-winter.webp'); }
+.cc-keepsake-moonstone { background-image: url('@project/assets/ui/candle/keepsakes/moonstone-winter.webp'); }
+.cc-keepsake-silk-purse { background-image: url('@project/assets/ui/candle/keepsakes/silk-purse-winter.webp'); }
+.cc-keepsake-iced-fir { background-image: url('@project/assets/ui/candle/keepsakes/iced-fir-winter.webp'); }
+.cc-keepsake-hallow-ember { background-image: url('@project/assets/ui/candle/keepsakes/hallow-ember-winter.webp'); }
+
+/* Warm glowing lettering. */
+.cc .glow {
+  color: var(--gold-bright);
+  text-shadow: 0 0 16px rgba(255, 160, 60, 0.5), 0 0 40px rgba(255, 110, 30, 0.26), 0 2px 3px rgba(20, 8, 2, 0.85);
+}
+
+/*
+ * The veil a menu lays over the night: the world behind blurred out of the way of the words (Ricardo: "a bit more
+ * blurred layer to make the copy on top more readable"), the edges sinking into dark, the middle keeping a little of the
+ * candlelight.
+ */
+.cc-veil {
+  position: absolute; inset: 0;
+  -webkit-backdrop-filter: blur(10px) saturate(0.8) brightness(0.82); backdrop-filter: blur(10px) saturate(0.8) brightness(0.82);
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 46%, rgba(255, 160, 70, 0.055) 0%, rgba(255, 160, 70, 0) 100%),
+    radial-gradient(ellipse 90% 85% at 50% 48%, rgba(6, 5, 12, 0.72) 0%, rgba(4, 3, 9, 0.88) 58%, rgba(2, 2, 6, 0.97) 100%);
+}
+
+/* A small heading over a title: spaced capitals in dim gold. */
+.cc .cc-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--gold); opacity: 0.82; text-shadow: var(--lift); }
+
+/* An ornament: a gold hairline fading out at both ends, broken in the middle by a small glowing diamond. */
+.cc .cc-flourish { position: relative; display: block; flex: none; width: min(340px, 74%); height: 13px; margin: 0 auto; pointer-events: none; }
+.cc .cc-flourish::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 1px;
+  background: linear-gradient(90deg, rgba(241, 200, 121, 0), var(--gold-line) 24%, var(--gold-line) 44%, rgba(241, 200, 121, 0) 47.5%,
+    rgba(241, 200, 121, 0) 52.5%, var(--gold-line) 56%, var(--gold-line) 76%, rgba(241, 200, 121, 0));
+}
+.cc .cc-flourish::after {
+  content: ''; position: absolute; left: 50%; top: 6.5px; width: 6px; height: 6px; transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--gold); box-shadow: 0 0 8px rgba(255, 175, 80, 0.85);
+}
+
+/*
+ * Buttons (the engine's Button) are shapes of light, so nothing that can be pressed reads as a heading (Oct 9 2026,
+ * Ricardo: buttons "can be misunderstood as just labels/headers"). Every button is a lantern tag with pointed ends:
+ * `::before` is its gold edge, `::after` (inset) its glass. The main action is a plaque of warm ember glass; every
+ * other action a slimmer tag of dark glass with a gold edge, its words in parchment. Headings and labels never get a
+ * shape, so the two cannot be confused. Still no boxes: a button is the only thing with an edge.
+ */
+#ui-container .cc .ui-button {
+  --ui-btn-bg: transparent; --ui-btn-bg-hover: transparent; --ui-btn-bg-active: transparent;
+  --ui-btn-fg: var(--ink); --ui-btn-border: transparent; --ui-btn-shadow: none;
+  --tip: 10px;
+  --edge: linear-gradient(90deg, rgba(241, 200, 121, 0.5), rgba(255, 226, 166, 0.78) 50%, rgba(241, 200, 121, 0.5));
+  --glass: linear-gradient(180deg, rgba(40, 30, 44, 0.86), rgba(14, 10, 20, 0.9));
+  isolation: isolate;
+  font-family: inherit; font-weight: 700; font-size: 15px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 11px 24px 10px; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--ink); text-shadow: 0 1px 2px rgba(4, 3, 8, 0.92);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+  pointer-events: auto; touch-action: manipulation; cursor: pointer;
+  transition: color 0.2s ease, text-shadow 0.25s ease, filter 0.25s ease, transform 0.18s var(--ease-settle), opacity 0.18s ease;
+}
+#ui-container .cc .ui-button::before, #ui-container .cc .ui-button::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  clip-path: polygon(var(--tip) 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, var(--tip) 100%, 0 50%);
+  background: var(--edge); transition: opacity 0.25s ease;
+}
+#ui-container .cc .ui-button::after { inset: 1.5px; background: var(--glass); }
+/*
+ * Steered by a controller or the arrows, `MenuNavigator` marks the container: the focused button wears the hover look
+ * (no ring: a box round a pointed tag broke the rule that only buttons have an edge, Oct 15 2026). The hover look
+ * itself is only for a pointer that hovers: on a touch screen it stayed on whatever was tapped last.
+ */
+#ui-container .cc .ui-button:focus-visible, #ui-container[data-nav='true'] .cc .ui-button:focus {
+  --edge: linear-gradient(90deg, rgba(255, 214, 140, 0.85), #fff0c8 50%, rgba(255, 214, 140, 0.85));
+  --glass: radial-gradient(ellipse 75% 130% at 50% 50%, rgba(170, 82, 26, 0.85), rgba(60, 26, 16, 0.92) 70%), linear-gradient(180deg, rgba(40, 30, 44, 0.9), rgba(14, 10, 20, 0.9));
+  color: var(--gold-bright); text-shadow: 0 1px 2px rgba(4, 3, 8, 0.92), 0 0 12px rgba(255, 160, 60, 0.7);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(255, 150, 50, 0.45));
+}
+@media (hover: hover) {
+  #ui-container .cc .ui-button:hover:not([disabled]) {
+    --edge: linear-gradient(90deg, rgba(255, 214, 140, 0.85), #fff0c8 50%, rgba(255, 214, 140, 0.85));
+    --glass: radial-gradient(ellipse 75% 130% at 50% 50%, rgba(170, 82, 26, 0.85), rgba(60, 26, 16, 0.92) 70%), linear-gradient(180deg, rgba(40, 30, 44, 0.9), rgba(14, 10, 20, 0.9));
+    color: var(--gold-bright); text-shadow: 0 1px 2px rgba(4, 3, 8, 0.92), 0 0 12px rgba(255, 160, 60, 0.7);
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(255, 150, 50, 0.45));
+    transform: translateY(-2px);
+  }
+}
+#ui-container .cc .ui-button:focus-visible, #ui-container[data-nav='true'] .cc .ui-button:focus { outline: none; box-shadow: none; }
+#ui-container .cc .ui-button:active:not([disabled]) { transform: translateY(1px) scale(0.98); }
+#ui-container .cc .ui-button[disabled] { opacity: 0.45; cursor: default; }
+#ui-container .cc .ui-button .ui-button-icon:empty { display: none; }
+/* The spinner and an empty label only take room when used: otherwise an icon sits off its button's middle. */
+#ui-container .cc .ui-button:not([data-loading='true']) .ui-button-spinner, #ui-container .cc .ui-button .ui-button-label:empty { display: none; }
+#ui-container .cc .ui-button .ui-button-icon svg { width: 20px; height: 20px; display: block; }
+#ui-container .cc .ui-button .ui-button-spinner { width: 16px; height: 16px; color: var(--gold); border-width: 2px; }
+#ui-container .cc .ui-button.size-small { --tip: 8px; font-size: 12.5px; letter-spacing: 0.14em; padding: 9px 18px 8px; }
+/* A finger needs room (Oct 15 2026 review): on a touch screen a small tag is about as tall as a tap, 44 px, not 30. */
+@media (pointer: coarse) {
+  #ui-container .cc .ui-button.size-small { padding-top: 16px; padding-bottom: 15px; }
+}
+
+/* The plaque: the main action, in warm ember glass under a bright gold edge, glowing a little as if a candle were in it. */
+#ui-container .cc .ui-button.variant-primary {
+  --tip: 16px;
+  --edge: linear-gradient(90deg, rgba(241, 200, 121, 0.75), #ffe9b8 50%, rgba(241, 200, 121, 0.75));
+  --glass: radial-gradient(ellipse 70% 140% at 50% 30%, rgba(214, 112, 38, 0.92), rgba(120, 48, 18, 0.94) 58%, rgba(52, 20, 12, 0.96) 100%);
+  font-size: 19px; letter-spacing: 0.22em; padding: 15px 52px 14px; color: #fff3d8;
+  text-shadow: 0 1px 2px rgba(30, 10, 2, 0.95), 0 0 14px rgba(255, 170, 70, 0.6);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 16px rgba(255, 140, 45, 0.42));
+}
+#ui-container .cc .ui-button.variant-primary.size-large { --tip: 19px; font-size: 22px; padding: 18px 62px 17px; }
+#ui-container .cc .ui-button.variant-primary:focus-visible, #ui-container[data-nav='true'] .cc .ui-button.variant-primary:focus {
+  --edge: linear-gradient(90deg, rgba(255, 220, 150, 0.95), #fff6dc 50%, rgba(255, 220, 150, 0.95));
+  --glass: radial-gradient(ellipse 75% 150% at 50% 30%, rgba(246, 140, 52, 0.95), rgba(150, 60, 20, 0.95) 58%, rgba(62, 24, 12, 0.97) 100%);
+  color: #fff8e6; text-shadow: 0 1px 2px rgba(30, 10, 2, 0.95), 0 0 18px rgba(255, 190, 90, 0.9);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 24px rgba(255, 150, 50, 0.7));
+}
+@media (hover: hover) {
+  #ui-container .cc .ui-button.variant-primary:hover:not([disabled]) {
+    --edge: linear-gradient(90deg, rgba(255, 220, 150, 0.95), #fff6dc 50%, rgba(255, 220, 150, 0.95));
+    --glass: radial-gradient(ellipse 75% 150% at 50% 30%, rgba(246, 140, 52, 0.95), rgba(150, 60, 20, 0.95) 58%, rgba(62, 24, 12, 0.97) 100%);
+    color: #fff8e6; text-shadow: 0 1px 2px rgba(30, 10, 2, 0.95), 0 0 18px rgba(255, 190, 90, 0.9);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 24px rgba(255, 150, 50, 0.7));
+  }
+}
+#ui-container .cc .ui-button.variant-primary[data-loading='true'] { opacity: 0.85; }
+#ui-container .cc .ui-button[data-loading='true'] { opacity: 0.85; }
+/* The main action breathes like a candle, so the eye finds it first (still for players who ask for less motion). */
+#ui-container .cc .ui-button.variant-primary:not([disabled]):not(:hover)::after { animation: cc-breathe 3.2s ease-in-out infinite; }
+@keyframes cc-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.86; } }
+
+/* A key, as a small engraved tag: gold letters on dark, a gold hairline round it, a little deeper at its foot. */
+.cc kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 21px; padding: 1px 6px 0;
+  font: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; line-height: 1; text-transform: uppercase; white-space: nowrap;
+  color: var(--gold-bright); background: rgba(10, 8, 16, 0.62); border: 1px solid var(--gold-line); border-bottom-width: 2px; border-radius: 5px;
+  text-shadow: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Narrow screens: the plaque and the tags tighten so a label keeps to one line. */
+@media (max-width: 480px) {
+  #ui-container .cc .ui-button { letter-spacing: 0.12em; padding-left: 18px; padding-right: 18px; }
+  #ui-container .cc .ui-button.variant-primary, #ui-container .cc .ui-button.variant-primary.size-large { letter-spacing: 0.16em; padding-left: 38px; padding-right: 38px; white-space: nowrap; }
+}
+
+/* A row of other actions: tags side by side (their own edges part them; no separators). */
+.cc .cc-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 10px; }
+.cc .cc-links > * { display: inline-flex; align-items: center; }
+.cc .cc-links > :empty, .cc .cc-links > [hidden] { display: none; }
+
+/*
+ * The controls for the way the player plays (the pause's and the how-to's CONTROLS pages, `controlRows`): a centred
+ * two-sided list, what on the left, how on the right, a small diamond between; each name over its keys on a narrow
+ * screen, two balanced columns on a wide one.
+ */
+.cc .cc-controls { list-style: none; padding: 4px 0; width: 100%; display: flex; flex-direction: column; gap: 9px; }
+.cc .cc-controls li { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1.25fr); align-items: center; min-height: 24px; font-size: 15px; line-height: 1.3; text-shadow: var(--lift); }
+.cc .cc-controls li::before { content: ''; grid-column: 2; grid-row: 1; justify-self: center; width: 4px; height: 4px; transform: rotate(45deg); background: var(--gold-line); }
+.cc .cc-controls-what { grid-column: 1; grid-row: 1; text-align: right; color: var(--ink-dim); }
+.cc .cc-controls-how { grid-column: 3; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; text-align: left; color: var(--ink); }
+.cc .cc-controls-word { font-size: 14px; color: var(--ink); }
+.cc .cc-controls-or { margin: 0 3px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+@media (max-width: 560px) {
+  .cc .cc-controls { gap: 10px; }
+  .cc .cc-controls li { grid-template-columns: 1fr; gap: 4px; font-size: 14px; }
+  .cc .cc-controls li::before { display: none; }
+  .cc .cc-controls-what { grid-column: 1; grid-row: 1; text-align: center; font-size: 12px; letter-spacing: 0.08em; }
+  .cc .cc-controls-how { grid-column: 1; grid-row: 2; justify-content: center; }
+}
+@media (min-width: 960px) and (min-height: 600px) {
+  .cc .cc-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 56px; padding: 8px 0; }
+  .cc .cc-controls li { font-size: 16px; min-height: 28px; }
+}
+
+/*
+ * A screen shown one part at a time (`ScreenStages`): each stage's parts lay out in the screen's own column, as if the
+ * stage were not there; the stages not shown take no room.
+ */
+.cc .cc-stage { display: contents; }
+.cc .cc-stage[hidden] { display: none; }
+
+/*
+ * A screen's quieter actions (Oct 12 2026, Ricardo, of the title: "text heavy… add icons maybe for better scanning"; the
+ * pause and a lost hour's verdict since Oct 15): a row of round medallions, the HUD's dark glass in a gold ring, each
+ * icon's short name in small spaced capitals under it (the whole tile is one button). One asking to confirm warms to ember.
+ */
+.cc-tiles { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px 14px; }
+.cc-tiles > [hidden] { display: none; }
+#ui-container .cc .cc-tiles .ui-button.ui-button {
+  --size: 54px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: var(--size); padding: 0 2px;
+  font-size: 10.5px; letter-spacing: 0.16em; color: rgba(247, 236, 214, 0.82); white-space: nowrap;
+}
+#ui-container .cc .cc-tiles .ui-button::before { clip-path: circle(calc(var(--size) / 2) at 50% calc(var(--size) / 2)); }
+#ui-container .cc .cc-tiles .ui-button::after { clip-path: circle(calc(var(--size) / 2 - 1.5px) at 50% calc(var(--size) / 2 - 1.5px)); }
+#ui-container .cc .cc-tiles .ui-button .ui-button-icon {
+  display: grid; place-items: center; width: var(--size); height: var(--size); flex: none; color: var(--gold-bright);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+}
+#ui-container .cc .cc-tiles .ui-button .ui-button-icon svg { width: 27px; height: 27px; }
+#ui-container .cc .cc-tiles .ui-button:focus-visible .ui-button-icon,
+#ui-container[data-nav='true'] .cc .cc-tiles .ui-button:focus .ui-button-icon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 8px rgba(255, 170, 70, 0.8)); }
+@media (hover: hover) {
+  #ui-container .cc .cc-tiles .ui-button:hover:not([disabled]) .ui-button-icon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 8px rgba(255, 170, 70, 0.8)); }
+}
+#ui-container .cc .cc-tiles [data-confirm='true'] .ui-button {
+  --edge: linear-gradient(90deg, rgba(255, 170, 90, 0.95), #ffd9a8 50%, rgba(255, 170, 90, 0.95)) !important;
+  --glass: radial-gradient(circle at 50% 30%, rgba(200, 80, 30, 0.95), rgba(80, 24, 12, 0.95)) !important;
+  color: #ffd9a8 !important;
+}
+
+/* A costly action asking to be pressed again (QUIT, NEW GAME: `ConfirmTap`) warms to ember. */
+#ui-container .cc [data-confirm='true'] .ui-button {
+  --edge: linear-gradient(90deg, rgba(255, 170, 90, 0.95), #ffd9a8 50%, rgba(255, 170, 90, 0.95)) !important;
+  --glass: radial-gradient(ellipse 75% 130% at 50% 40%, rgba(200, 80, 30, 0.95), rgba(80, 24, 12, 0.95) 75%) !important;
+  color: #ffd9a8 !important;
+}
+
+/*
+ * Everything that comes and goes fades through a soft blur (Oct 12 2026, Ricardo: "a nice blur and opacity transition for
+ * all components when they appear or disappear"). The end of every entrance is `filter: none`, never `blur(0)`: any
+ * filter left on an ancestor makes it the backdrop root of the menus' veil blur (see the veil above).
+ */
+@keyframes cc-fade-in { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: none; } }
+@keyframes cc-fade-out { from { opacity: 1; filter: none; } to { opacity: 0; filter: blur(10px); } }
+@keyframes cc-rise-in { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes cc-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes cc-shiver { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-1px, 1px); } 50% { transform: translate(1px, -1px); } 75% { transform: translate(-1px, -1px); } }
+
+/* A closing screen cannot intercept input while its paint fades out. */
+.cc[inert], .cc[inert] * { pointer-events: none !important; }
+/* Content arrives just after its heading. Individual transforms leave scroll layout and hit targets fixed. */
+.cc-report-stats > li, .cc-howto-sections > section, .cc-book-area {
+  animation: cc-detail-arrive 0.45s var(--ease-settle) both;
+  animation-delay: 0.08s;
+}
+:is(.cc-report-stats, .cc-howto-sections, .cc-book-pages) > :nth-child(2) { animation-delay: 0.12s; }
+:is(.cc-report-stats, .cc-howto-sections, .cc-book-pages) > :nth-child(3) { animation-delay: 0.16s; }
+:is(.cc-report-stats, .cc-howto-sections, .cc-book-pages) > :nth-child(n+4) { animation-delay: 0.2s; }
+/* The logo's candle flame (the title's and the opening's title card): sways from its wick, licks, flickers, its glow breathing. */
+@keyframes cc-flame-sway {
+  0%, 100% { transform: skewX(0deg) rotate(0deg); }
+  18% { transform: skewX(-5deg) rotate(-1.5deg); }
+  41% { transform: skewX(3deg) rotate(1deg); }
+  63% { transform: skewX(-2deg) rotate(-0.5deg); }
+  82% { transform: skewX(4.5deg) rotate(1.6deg); }
+}
+@keyframes cc-flame-lick {
+  0%, 100% { scale: 1 1; }
+  30% { scale: 0.95 1.07; }
+  55% { scale: 1.03 0.95; }
+  78% { scale: 0.97 1.04; }
+}
+@keyframes cc-flame-flicker {
+  0%, 100% { filter: brightness(1); }
+  12% { filter: brightness(1.12); }
+  14% { filter: brightness(0.92); }
+  37% { filter: brightness(1.05); }
+  61% { filter: brightness(1.15); }
+  63% { filter: brightness(0.95); }
+  88% { filter: brightness(1.08); }
+}
+@keyframes cc-flame-glow { 0%, 100% { opacity: 0.75; scale: 1; } 40% { opacity: 1; scale: 1.08; } 70% { opacity: 0.82; scale: 0.97; } }
+@keyframes cc-detail-arrive { from { opacity: 0; translate: 0 6px; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: none; } }
+
+/*
+ * Pieces of the HUD shown and hidden with `hidden` (the middle prompt, the goal's rows, the end-hour and rescue prompts,
+ * the job medallions) fade in out of a blur and out into one: `allow-discrete` keeps them displayed while they fade out,
+ * `@starting-style` is their first frame fading in. (Where a browser lacks either they simply appear, as before.)
+ */
+:is(.cc-prompt, .cc-goal-rows, .cc-work-label) {
+  transition: opacity 0.3s ease, filter 0.3s ease, display 0.3s allow-discrete;
+}
+:is(.cc-prompt, .cc-goal-rows, .cc-work-label)[hidden] { opacity: 0; filter: blur(8px); }
+@starting-style {
+  :is(.cc-prompt, .cc-goal-rows, .cc-work-label):not([hidden]) { opacity: 0; filter: blur(8px); }
+}
+
+/* Players who ask for less motion get the lettering and the urgent dial still, and entrances that simply appear. */
+@media (prefers-reduced-motion: reduce) {
+  .cc, .cc *, .cc::before, .cc::after, .cc *::before, .cc *::after {
+    animation-iteration-count: 1 !important; animation-duration: 0.01ms !important; animation-delay: 0s !important;
+    transition-duration: 0.01ms !important; transition-delay: 0s !important;
+  }
+}
+
+/* What the touch buttons take of the bottom right corner (the subtitles and the prompt keep clear of it). */
+:root { --cc-touch-room: max(230px, calc(env(safe-area-inset-right) + 222px)); }
+/* Kottar • winter village */
+#ui-container .cc {
+ --ink:#fff6df;--ink-dim:#e0eadb;--ink-faint:#becfc6;--gold:#ffdb90;--gold-bright:#ffeabb;--gold-line:#ffc97785;--gold-faint:#ffdc9a30;
+ --flame:#ffbd60;--danger:#ff9482;--lift:0 2px 2px #102e2a70;
+ --fir:#163e3c;--berry:#9d2738;--paper:#fff3d7;--bark:#542e22;
+ --night:linear-gradient(135deg,#23524e,#113235);--trim:0 0 0 3px #183735,0 9px 25px #0b101748;
+}
+.cc .cc-veil{background:radial-gradient(ellipse at center,#0b292d99,#0c1823ed);backdrop-filter:blur(5px)}
+.cc .glow{color:var(--paper);text-shadow:0 3px #702a2c,0 5px 8px #081b2160}
+.cc .cc-kicker{opacity:1;letter-spacing:.22em;text-indent:.22em}
+.cc .cc-flourish:after{content:'❄';font:20px/18px Georgia;transform:translate(-50%,-50%);color:var(--gold);width:22px;height:18px;background:none;border:0;box-shadow:none}
+.cc :is(.cc-pause-inner,.cc-howto-inner,.cc-report-inner,.cc-book-inner,.cc-board-sheet){
+ background:radial-gradient(ellipse at top,#36695b88,transparent 64%),var(--night);border:3px solid #efcf93;
+ border-radius:34px;outline:1px dashed #ffe5ae90;outline-offset:-10px;box-shadow:var(--trim);padding:clamp(22px,4vh,42px) clamp(18px,3vw,46px);
+}
+.cc :is(.cc-pause-title,.cc-report-title,.cc-howto-title,.cc-book-title,.cc-board-title){font-size:clamp(28px,5vmin,52px);letter-spacing:.055em;text-indent:.055em}
+.cc .cc-pause-inner{width:min(590px,100%)}
+.cc .cc-howto-sections section,.cc .cc-book-area{border-radius:18px;background:#08262a60;border:1px solid #f5d19a40;padding:12px}
+.cc .cc-howto-sections{gap:10px}
+.cc .cc-howto-head,.cc .cc-book-area-name{letter-spacing:.12em}
+.cc .cc-book-area{padding:12px 6px}
+.cc .cc-book-pages{gap:10px}
+.cc .cc-board-sheet{border-radius:28px 28px 0 0}
+.cc .cc-board-input{background:var(--paper);color:var(--bark);border-radius:12px;border:2px solid #dfbc7c;text-shadow:none}
+.cc .cc-board-input::placeholder{color:#835848}
+.cc .cc-controls li{padding:5px 0;border-bottom:1px dashed #ebd8ae2e}
+.cc .cc-controls li:last-child{border:0}
+.cc .cc-controls kbd{background:var(--paper);border-color:#e8bd80;color:var(--fir);text-shadow:none;box-shadow:0 2px #b6895e}
+#ui-container .cc .ui-button.ui-button {
+ --edge:linear-gradient(#fff0c3,#ce8e58);--glass:linear-gradient(#33695e,#17413c);color:var(--paper);letter-spacing:.07em;
+ text-shadow:0 2px #071e29a8;filter:drop-shadow(0 3px 0 #19221f90);transition:transform .15s ease,filter .16s;
+}
+#ui-container .cc .ui-button.ui-button:before,#ui-container .cc .ui-button.ui-button:after{clip-path:none;border-radius:24px}
+#ui-container .cc .ui-button.ui-button:after{inset:2px;box-shadow:inset 0 -4px #071a242b,inset 0 2px #ffffff24;animation:none}
+#ui-container .cc .ui-button.ui-button.variant-primary{--glass:linear-gradient(#d64d44,#a62939 73%);--edge:linear-gradient(#fff1bb,#f4b65f)}
+#ui-container .cc .ui-button.ui-button.variant-primary:after{outline:1px dashed #ffeac69e;outline-offset:-6px}
+#ui-container .cc .ui-button.ui-button:focus-visible,#ui-container[data-nav=true] .cc .ui-button.ui-button:focus{outline:3px solid #ffe099;outline-offset:4px;border-radius:24px}
+@media(hover:hover){#ui-container .cc .ui-button.ui-button:hover:not([disabled]){filter:brightness(1.18) drop-shadow(0 5px 5px #20130c6b);transform:translateY(-2px)}}
+#ui-container .cc .cc-tiles .ui-button.ui-button{gap:6px;font-size:11px;letter-spacing:.06em;color:#fff9df}
+#ui-container .cc .cc-tiles .ui-button.ui-button:before,#ui-container .cc .cc-tiles .ui-button.ui-button:after{display:none}
+#ui-container .cc .cc-tiles .ui-button.ui-button .ui-button-icon {
+ background:var(--glass);border:2px solid #ffdc9e;border-radius:50%;box-shadow:inset 0 -4px #071b233d,0 2px #653e2b;
+ color:var(--paper);filter:none
+}
+.cc.cc-title{background:linear-gradient(#10263691,transparent 38%,transparent 54%,#091f2cce)}
+.cc-title .cc-logo{aspect-ratio:3/1;filter:drop-shadow(0 4px #82293a) drop-shadow(0 5px 9px #130e1b90)}
+.cc-title .cc-title-actions{gap:16px}
+.cc-title .cc-title-tiles{gap:12px 19px}
+#ui-container .cc-title [data-title-play] .ui-button.ui-button{min-width:min(275px,75vw);font-size:clamp(18px,3vmin,25px);padding:18px 36px}
+.cc-title .cc-title-record{background:#10332fed;padding:7px 18px;border-radius:22px;color:#ffe7b5}
+@media(min-aspect-ratio:3/2) and (min-width:960px) and (min-height:541px){
+ .cc.cc-title{justify-content:center;gap:clamp(34px,7vh,94px);background:linear-gradient(90deg,#0b2530ed,#142e35a3 33%,transparent 66%)}
+ .cc-title .cc-title-top,.cc-title .cc-title-bottom{width:min(43vw,640px)}
+ .cc-title .cc-logo{width:100%}
+}
+.cc .cc-cinema-logo-mark,.cc .cc-credits-mark{aspect-ratio:3/1}
+.cc .cc-cinema-logo-art,.cc .cc-credits-logo{object-fit:contain;filter:drop-shadow(0 4px #872c34)}
+.cc .cc-cinema-logo-flame,.cc .cc-credits-flame{display:none}
+.cc .cc-hud-corner{gap:14px}
+.cc .cc-dial-plate{fill:#123c3b;opacity:.97}
+.cc .cc-dial-done{stroke:#ffe4a2}
+.cc .cc-dial-time{color:#fff4d7}
+.cc .cc-counts{background:#153936ed;border:1.5px solid #efd092;border-radius:0 0 20px 20px;padding:6px 15px 9px;gap:2px;margin:0 auto;box-shadow:0 4px 9px #0e192338}
+.cc .cc-count[data-hud-keepsakes]{opacity:1}
+.cc .cc-goal,.cc .cc-story-goal,.cc .cc-toast,.cc .cc-prompt-line{
+ background:#163e3cf2;border:2px solid #ebcb8f;border-radius:20px;box-shadow:0 4px 12px #10142242;color:var(--ink);text-shadow:var(--lift)
+}
+.cc .cc-goal{padding:12px 16px 14px;width:clamp(195px,22vw,290px);text-align:left}
+.cc .cc-goal-kicker{color:#ffdc94;letter-spacing:.11em;text-shadow:none}
+.cc .cc-goal-row{gap:4px;align-items:stretch}
+.cc .cc-goal-row-text,.cc .cc-goal-text{text-align:left;text-shadow:none}
+.cc .cc-goal-row-meter i{height:5px;width:100%;background:#071e27a8}
+.cc .cc-goal-row-meter i:after,.cc .cc-goal-progress i:after{background:#ffce76}
+.cc .cc-goal-row[data-done=true] .cc-goal-row-meter i:after{background:#95e9b8}
+.cc .cc-goal-row-meter b{text-shadow:none}
+.cc .cc-foe-bar{border:2px solid #ffd791;border-radius:12px;background:#172933}
+.cc .cc-foe-fill{background:linear-gradient(#ed7061,#b62c40)}
+.cc .cc-prompt-line{padding:6px 16px}
+.cc .cc-subtitles-caption{background:var(--paper);border:2px solid #e1b474;box-shadow:0 4px 0 #65372070;border-radius:22px 22px 22px 6px;padding:10px 24px;color:var(--bark)!important;text-shadow:none;font-style:normal}
+.cc .cc-subtitles-caption:before{display:none}
+.cc .cc-subtitles-caption:empty{visibility:hidden}
+.cc .cc-stick,.cc .cc-roll-button,.cc .cc-call-button{border:2px solid #f5d59e;background:#133f3cdd;box-shadow:inset 0 -5px #061c2b44,0 3px 8px #12253466}
+.cc .cc-stick i{background:#fff1c5;box-shadow:0 3px #92694b}
+.cc .cc-call-button{background:#ae303cf0}
+@media(max-width:760px),(max-height:540px){
+ .cc .cc-goal{width:min(185px,43vw);padding:8px 10px;border-radius:15px}
+ .cc .cc-goal-row-text,.cc .cc-goal-text{font-size:12px}
+ .cc .cc-goal-rows{gap:6px}
+ .cc .cc-goal-kicker{letter-spacing:.06em;font-size:10px}
+ .cc .cc-counts{padding:4px 10px 6px}
+ .cc .cc-subtitles-caption{font-size:14px;padding:7px 13px}
+ .cc-title .cc-title-actions{gap:8px}
+ .cc-title .cc-title-tiles{gap:10px}
+ .cc :is(.cc-pause-inner,.cc-howto-inner,.cc-report-inner,.cc-book-inner,.cc-board-sheet){padding:19px 13px;border-radius:20px}
+ .cc .cc-howto-sections section{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){#ui-container .cc .ui-button.ui-button{transition:none}}
+
+.cc.cc-title{
+ background:#233662;
+}
+.cc .cc-board-done{right:16px;bottom:16px}
+.cc .cc-board-sheet{border-radius:28px}
+.cc :is(.cc-board-back,.cc-board-more,.cc-board-save){--glass:linear-gradient(#356658,#184342);letter-spacing:.07em}
+
+.cc .cc-sticker:not([data-found=true]) .cc-sticker-art{background:#123332;border:2px solid #618278;box-shadow:inset 0 4px 8px #061f28a1;color:#fcdeb1}
+.cc .cc-book-actions{top:16px;right:16px}
+.cc .cc-book-inner{gap:9px}
+.cc .cc-squad{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:max-content;max-width:min(22vw,255px);font-size:clamp(12px,1vw,16px);padding:10px 15px;line-height:1.5;border-radius:16px;background:#123b38ee;border:1px solid #efca94;box-shadow:0 3px 10px #10263155}
+.cc .cc-squad>*{display:block}
+.cc .cc-squad strong{color:var(--gold);font-size:1.08em}
+.cc .cc-squad em:not(:empty){font-style:normal;border-top:1px dashed #ffc57988;padding-top:6px;margin-top:6px}
+.cc{--map-offset:clamp(9px,2.2vh,16px)}
+.cc .cc-night-map{margin-top:var(--map-offset);right:max(5px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));filter:drop-shadow(0 2px 4px #00192366)}
+.cc .cc-goal{margin-top:calc(14px + var(--map-offset))}
+.cc .cc-goal-row-text{justify-content:space-between}
+.cc .cc-goal-row-text:after{border-radius:50%;width:9px;height:9px}
+.cc .cc-goal-row[data-done=true] .cc-goal-row-text:after{background:#96edb4;border-color:#96edb4}
+.cc.cc-subtitles:not([data-mode=cinema]){width:min(49vw,760px)}
+.cc .cc-subtitles-caption{font-size:clamp(15px,1.6vw,21px);line-height:1.3}
+.cc.cc-report:not([data-view=ledger]) .cc-report-inner{width:min(550px,100%)}
+.cc .cc-report-stats{background:#092e2f66;border-radius:16px;padding:12px}
+.cc .cc-pause-setting{border-bottom:1px dashed #ffe1af42;padding-block:8px}
+.cc .cc-foe-name{background:var(--berry);color:var(--paper);border:1px solid var(--gold);border-radius:18px;padding:3px 14px}
+@media(min-width:960px) and (min-height:600px){
+ .cc .cc-book-pages{gap:10px 22px}
+ .cc .cc-sticker-art{width:clamp(44px,7.5vh,84px);height:clamp(44px,7.5vh,84px)}
+}
+@media(min-aspect-ratio:6/5) and (max-width:959px),(min-aspect-ratio:6/5) and (max-height:540px),(min-aspect-ratio:6/5) and (max-aspect-ratio:3/2){
+ .cc.cc-title{flex-direction:column;justify-content:center;align-items:flex-start;gap:4vh;padding-left:3vw}
+ .cc-title .cc-title-top,.cc-title .cc-title-bottom{width:43vw;flex:none}
+ .cc-title .cc-logo{width:100%}
+ .cc-title .cc-title-actions{gap:6px}
+ .cc-title .cc-title-tiles{gap:8px}
+ #ui-container .cc-title .cc-tiles .ui-button.ui-button{--size:41px;font-size:9px;letter-spacing:0}
+ #ui-container .cc-title [data-title-play] .ui-button.ui-button{min-width:30vw;padding:12px 24px;font-size:17px}
+}
+@media(max-aspect-ratio:6/5){
+ .cc.cc-title{background-position:72% center;background-size:auto 70%,auto 70%;background-color:#09333b;isolation:isolate}
+ .cc-title:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#09333b 15%,transparent 29%,transparent 52%,#09333bd9 73%,#09333b 88%)}
+ .cc-title .cc-logo{width:min(78vw,44vh)}
+ .cc-title .cc-title-bottom{margin:auto auto 0}
+ .cc.cc-title{justify-content:space-between}
+ .cc-title .cc-title-top{margin:0 auto}
+ .cc.cc-subtitles:not([data-mode=cinema]):not([data-mode=report]){width:92%;bottom:max(15vh,118px)}
+ .cc .cc-squad{max-width:43vw;bottom:14px;font-size:11px;padding:6px 10px}
+}
+@media(max-width:760px),(max-height:540px){
+ .cc .cc-subtitles-caption{font-size:14px;padding:6px 12px}
+ .cc .cc-squad{font-size:11px;padding:6px 8px}
+ .cc .cc-night-map{top:26px}
+ .cc .cc-goal{margin-top:calc(24px + var(--map-offset))}
+}
+@media(pointer:coarse){
+ .cc .cc-squad{bottom:auto;top:38%;font-size:11px}
+}
+
+/* Reading contrast and small screens */
+.cc.cc-subtitles[data-mode] .cc-subtitles-caption{background:#fff3dc;color:#492c24!important;text-shadow:none}
+.cc.cc-subtitles .cc-subtitles-word:not([data-said=true]){opacity:.78}
+.cc.cc-subtitles[data-channel] .cc-subtitles-word[data-rhyme=true][data-said=true]{color:#a42b3e;text-shadow:none}
+.cc .cc-toast{padding:9px 18px}
+.cc .cc-toast:empty{visibility:hidden}
+.cc .cc-report-fallen{width:82px;height:82px;margin:auto}
+.cc .cc-report-fallen svg{width:100%;height:100%;stroke-width:2px}
+.cc .cc-report-core .cc-report-verdict{font-size:clamp(28px,5vw,52px);letter-spacing:.055em}
+#ui-container .cc .cc-pause-choice .ui-button[aria-pressed=true]{
+ --glass:linear-gradient(#ffe6af,#fbd187);color:#203c37;text-shadow:none
+}
+#ui-container .cc .cc-pause-choice .ui-button[aria-pressed=true]:after{outline:1px dashed #8c5025;outline-offset:-4px}
+.cc .cc-board-more:before,.cc .cc-board-back:before,.cc .cc-board-save:before,
+.cc .cc-board-more:after,.cc .cc-board-back:after,.cc .cc-board-save:after{clip-path:none;border-radius:20px}
+@media(max-height:540px){
+ .cc .cc-pause-actions{gap:8px}
+ .cc .cc-pause-tiles{margin-top:8px}
+ .cc .cc-pause-inner{gap:8px}
+ .cc .cc-report-fallen{width:56px;height:56px}
+ .cc .cc-goal-row-meter b{font-size:11px}
+ .cc .cc-goal-row{gap:1px}
+ .cc .cc-goal{padding:8px 12px}
+ .cc .cc-prompt{bottom:24%}
+}
+@media(max-width:440px){
+ .cc-title .cc-title-tiles{gap:9px 6px}
+ #ui-container .cc-title .cc-tiles .ui-button.ui-button{font-size:9px;letter-spacing:0;--size:44px}
+ .cc .cc-howto-sections p:not(.cc-howto-head){font-size:14px;line-height:1.32}
+ .cc .cc-howto-sections{gap:6px}
+ .cc .cc-howto-head{margin-bottom:2px}
+}
+@media(max-width:360px){
+ .cc-title .cc-title-tiles{gap:7px 4px}
+ .cc .cc-hud-corner{gap:8px}
+}
+
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ .cc .cc-squad{top:8px;left:50%;transform:translateX(-50%);max-width:48vw}
+ .cc .cc-squad:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px}
+ .cc .cc-squad em:not(:empty){margin:0;padding:0;border:0}
+}
+
+/* Lakeside title — the artwork and lights share one coordinate system. */
+.cc.cc-title[data-title]{isolation:isolate;overflow:hidden;background:#233662;align-items:flex-start;justify-content:center;padding:0 0 0 4vw;gap:3vh;color:#fff1d8}
+.cc.cc-title[data-title]:before{display:none}
+.cc-title .lake{position:absolute;z-index:-2;left:72%;top:50%;transform:translate(-72%,-50%);width:max(100vw,177.78vh);aspect-ratio:16/9;pointer-events:none}
+.lake img,.lake-air,.lake:after{position:absolute;inset:0;width:100%;height:100%}
+.lake:after{content:"";background:linear-gradient(90deg,#1e305d79 12%,#26336573 38%,transparent 62%)}
+.lake-air i{position:absolute;aspect-ratio:1;animation:lakeGlow 3s ease-in-out infinite alternate;translate:-50% -50%;background:radial-gradient(closest-side,#ffe8a5a3,transparent)}
+.lake-air .globe-star{background:#fff9de;clip-path:polygon(50% 0,56% 42%,100% 50%,56% 58%,50% 100%,44% 58%,0 50%,44% 42%)}
+.lake-air .glint{height:.2%;background:#ffe2bb;border-radius:100%;animation-name:lakeRipple}
+.lake-air .flake{animation:lakeFall 12s linear infinite;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff9}
+@keyframes lakeGlow{from{opacity:.1;transform:scale(.6)}to{opacity:.88;transform:scale(1.25)}}
+@keyframes lakeRipple{from{opacity:0;transform:scaleX(.25)}to{opacity:.75;transform:translateX(30%) scaleX(1.4)}}
+@keyframes lakeFall{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}45%{transform:translate(2vw,max(26vw,46vh));opacity:.45}75%{opacity:.68}100%{transform:translate(-1vw,max(60vw,107vh));opacity:0}}
+.cc-title:not([data-active=true]) .lake-air i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.lake-air{display:none}}
+.cc-title[data-title] :is(.cc-title-top,.cc-title-bottom){width:min(44vw,76vh);flex:none;gap:1vh}
+.cc-title[data-title] .cc-logo{width:100%;filter:drop-shadow(0 3px 6px #20326248)}
+.cc-title[data-title] .cc-title-actions{gap:1vh}
+.cc-title[data-title] .cc-title-tiles{display:grid;grid-template-columns:auto auto auto;gap:.4vh 1vw;justify-items:center}
+.cc-title-tiles :is([data-title-book],[data-title-howto]){grid-column:1/-1}
+.cc-title-tiles [data-title-howto]{grid-row:2}
+#ui-container .cc-title[data-title] .ui-button.ui-button{background:transparent;border:none;box-shadow:none;color:#fff2dc;letter-spacing:0;text-transform:none;text-shadow:0 2px 5px #23335e;min-height:0}
+#ui-container .cc-title[data-title] .ui-button.ui-button:before,#ui-container .cc-title[data-title] .ui-button.ui-button:after{display:none}
+#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button{background:linear-gradient(175deg,#d44451,#a22437);min-width:min(30vw,54vh);font-size:clamp(19px,5vh,54px);padding:1.6vh 3vw;clip-path:polygon(0 1%,24% 4%,70% 0,100% 4%,96% 49%,100% 97%,66% 100%,30% 96%,0 100%,4% 50%);text-shadow:0 2px 3px #84243a}
+#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button:after{content:"";display:block;position:absolute;inset:5% 6%;background:none;clip-path:none;border:0;border-block:1.5px dashed #ffdbb1;border-radius:0;box-shadow:none}
+#ui-container .cc-title[data-title] .cc-tiles .ui-button.ui-button{flex-direction:row;gap:.4em;padding:.28em;line-height:1.12;font-size:clamp(12px,2vh,21px);width:auto;height:auto;white-space:nowrap}
+#ui-container .cc-title[data-title] .cc-tiles :is([data-title-book],[data-title-howto]) .ui-button.ui-button{font-size:clamp(17px,3.6vh,40px)}
+#ui-container .cc-title[data-title] .cc-tiles .ui-button.ui-button .ui-button-icon{background:none;box-shadow:none;border:0;width:1.35em;height:1.35em;flex:none;padding:0;color:inherit}
+#ui-container .cc-title[data-title] .ui-button-icon svg{width:100%;height:100%}
+#ui-container .cc-title[data-title] .ui-button.ui-button:is(:hover,:focus-visible){color:#ffdf87;filter:brightness(1.18) drop-shadow(0 0 6px #ffc691)}
+.cc-title[data-title] .cc-title-record{background:#26366888;padding:3px 12px}
+@media(max-aspect-ratio:1/1){
+ .cc.cc-title[data-title]{align-items:center;justify-content:space-between;padding:5vh 0 2vh}
+ .cc-title[data-title] .lake{width:min(108vh,225vw);top:49%;left:50%;transform:translate(-73%,-50%)}
+ .lake:after{background:linear-gradient(#233662,transparent 17%,transparent 54%,#233662 92%)}
+ .cc-title[data-title] :is(.cc-title-top,.cc-title-bottom){width:min(90vw,49vh)}
+ .cc-title[data-title] .cc-title-tiles{display:flex;flex-wrap:wrap;gap:0 8px}
+ #ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button{min-width:60vw;font-size:24px}
+ #ui-container .cc-title[data-title] .cc-tiles :is([data-title-book],[data-title-howto]) .ui-button.ui-button{font-size:16px}
+}
+
+.cc.cc-hud .cc-dial-face{display:none}
+.cc.cc-hud .cc-dial-text{margin:0;display:grid;grid-template-columns:auto 1fr;justify-items:start;width:max-content;column-gap:5px}
+.cc.cc-hud .cc-dial-text:before,.cc.cc-hud .cc-count .cc-art-wick,.cc .hat-row i:before,.cc .music-key:before,.cc .cc-goal-row[data-art]:before{content:"";display:block;background:url('@project/assets/ui/candle/branding/hud-winter.webp') 0 0/400% 400% no-repeat;aspect-ratio:1;filter:drop-shadow(0 2px 2px #34234365)}
+.cc.cc-hud .cc-dial-text:before{grid-row:1/3;width:clamp(40px,5.6vw,80px);background-position:50% 50%}
+.cc.cc-hud .cc-dial-night{font-size:10px;color:#ffeac9;align-self:end}
+.cc.cc-hud .cc-dial-time{align-self:start;font-size:clamp(15px,2vw,28px)}
+.cc.cc-hud .cc-counts{background:none;box-shadow:none;border:0;flex-direction:row;gap:10px;margin:0;padding:4px}
+.cc.cc-hud .cc-count .cc-art-icon{width:24px;height:24px}
+.cc.cc-hud .cc-dial,.cc.cc-hud .cc-squad{filter:drop-shadow(0 1px 5px #232044dd)}
+.cc.cc-hud .cc-goal{background:#fff2dcfa;border:2px solid #fff5e8;outline:1px dashed #bf8566;outline-offset:-5px;border-radius:19px;box-shadow:0 3px 10px #34234544;color:#383350}
+.cc.cc-hud .cc-goal :is(.cc-goal-row-text,.cc-goal-text,b){color:#343356;text-shadow:none;text-align:left}
+.cc.cc-hud .cc-goal-kicker{color:#9a2836;text-transform:none;text-shadow:none;letter-spacing:.02em;opacity:1;text-align:center}
+.cc.cc-hud .cc-goal-row{flex-direction:row;align-items:center;gap:5px}
+.cc.cc-hud .cc-goal-row+.cc-goal-row{border-top:1px dashed #c38f77;padding-top:6px}
+.cc.cc-hud .cc-goal-row-text:after,.cc.cc-hud .cc-goal-row-meter i{display:none}
+.cc.cc-hud .cc-goal-row-meter{width:auto;margin-left:auto}
+.cc.cc-hud .cc-goal-row[data-art]:before{flex:0 0 clamp(18px,2.3vw,32px);background-position:50% 100%}
+.cc.cc-hud .cc-goal-row[data-art=lamp]:before{background-position:100% 100%}
+.cc.cc-hud .cc-squad{background:none;border:0;box-shadow:none;padding:0;text-shadow:0 1px 4px #151634,0 0 6px #241f49;color:#fff4de;filter:none}
+.cc .hat-row{display:flex;gap:3px;text-align:center;margin-top:3px}
+.cc .hat-row i{font-style:normal;line-height:1}
+.cc .hat-row i:before{width:clamp(31px,4.7vw,72px)}
+.cc .hat-row i:nth-child(2):before{background-position:50% 0}
+.cc .hat-row i:nth-child(3):before{background-position:100% 0}
+.cc .hat-row i:nth-child(4):before{background-position:0 50%}
+.cc .hat-row i{border:0;transform:translateY(0);filter:none;transition:filter .18s ease,transform .18s ease,opacity .18s ease}
+.cc .cc-squad[data-role="0"] i:first-child,.cc .cc-squad[data-role="1"] i:nth-child(2),.cc .cc-squad[data-role="2"] i:nth-child(3),.cc .cc-squad[data-role="3"] i:nth-child(4){transform:translateY(-3px);filter:drop-shadow(0 0 5px #ffcf73) drop-shadow(0 0 11px #ff8d3d);}
+.cc .cc-squad[data-role="-1"] .hat-row i{filter:drop-shadow(0 0 3px #ffcf73)}
+.cc .music-key{position:fixed;bottom:2.5vh;right:3vw;text-align:center;font-size:clamp(14px,1.5vw,22px)}
+.cc .music-key:before{width:clamp(70px,10vw,135px);background-position:100% 50%}
+@media(pointer:coarse),(max-width:600px){.cc .cc-squad .music-key,.cc .cc-squad .hat-row{display:none}}
+.cc-title[data-title] .cc-title-tiles:has([data-title-new][hidden]){grid-template-columns:auto auto}
+.cc-title[data-title] .cc-title-tiles:has([data-title-story][hidden]){grid-template-columns:auto}
+#ui-container .cc-title[data-title] .cc-tiles .ui-button.ui-button .ui-button-icon svg{width:100%;height:100%}
+#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button:after{border-inline:0;inset:9% 7%}
+#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button:before{content:"♥";display:block;position:absolute;inset:auto auto auto 13%;background:none;border:none;clip-path:none;box-shadow:none;font-size:.55em;color:#ffddae}
+#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button{padding:2.35vh 4vw;background-image:repeating-linear-gradient(60deg,#ffffff08 0 1px,transparent 1px 3px),linear-gradient(175deg,#cb3848,#a22437)}
+@media(max-height:450px){#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button{padding:1.6vh 4vw}}
+
+/* Registered to the 1672 x 941 menu painting. Only the expression and robin change. */
+.lake-performance{
+ display:none;position:absolute;overflow:hidden;left:49.2823%;top:25.2922%;width:33.4928%;height:48.8842%;
+ mask-image:radial-gradient(ellipse 9% 9% at 64% 30%,black 64%,transparent),
+ radial-gradient(ellipse 9% 9% at 79% 23%,black 64%,transparent),
+ radial-gradient(ellipse 10% 8% at 74% 34%,black 66%,transparent),
+ radial-gradient(ellipse 20% 30% at 26% 69%,black 79%,transparent)
+}
+.lake img.lake-poses{width:400%;height:300%;animation:lakeStory 7s steps(1,end) infinite}
+.cc-title:not([data-active=true]) .lake-poses{animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){.lake[data-rig=ready] .lake-performance{display:block}}
+@keyframes lakeStory{
+ 0%{transform:translate(0%,0.000000%)}
+ 14%{transform:translate(-25%,0.000000%)}
+ 14.7%{transform:translate(-50%,0.000000%)}
+ 16%{transform:translate(-25%,0.000000%)}
+ 16.7%{transform:translate(0%,0.000000%)}
+ 31%{transform:translate(-75%,0.000000%)}
+ 43%{transform:translate(0%,-33.333333%)}
+ 45%{transform:translate(-25%,-33.333333%)}
+ 46%{transform:translate(-50%,-33.333333%)}
+ 47%{transform:translate(-75%,-33.333333%)}
+ 48%{transform:translate(0%,-66.666667%)}
+ 49%{transform:translate(-25%,-66.666667%)}
+ 50%{transform:translate(-50%,-66.666667%)}
+ 51%{transform:translate(-75%,-66.666667%)}
+ 52%{transform:translate(0%,0.000000%)}
+ 71%{transform:translate(-25%,0.000000%)}
+ 71.7%{transform:translate(-50%,0.000000%)}
+ 73%{transform:translate(-25%,0.000000%)}
+ 73.7%{transform:translate(0%,0.000000%)}
+ 87%{transform:translate(-75%,0.000000%)}
+ 95%{transform:translate(0%,0.000000%)}
+ 100%{transform:translate(0%,0.000000%)}
+}
+/* Winter embroidery */
+.cc{--badges:url('@project/assets/ui/candle/branding/menu-winter.webp');--ribbons:url('@project/assets/ui/candle/branding/ribbons.png')}
+#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button{
+ width:min(32vw,58vh);min-width:0;height:min(8.2vw,14.86vh);padding:0 16%;font-size:min(4vw,7.2vh);background:var(--ribbons) center 11.9%/100% 401% no-repeat;clip-path:none;letter-spacing:0;filter:drop-shadow(0 4px 4px #17133752);border-radius:0;line-height:1.06}
+#ui-container .cc-title[data-title][data-saved=true] [data-title-play] .ui-button.ui-button{font-size:min(1.55vw,2.75vh)}
+#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button:before,#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button:after{display:none}
+#ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button:is(:focus-visible,:hover){filter:brightness(1.16) drop-shadow(0 0 7px #ffe1ad80)}
+[data-title-book],[data-pause-book]{--patch:0 0}
+[data-title-howto],[data-howto-open],[data-pause-open=controls]{--patch:33.333% 0}
+[data-title-boards]{--patch:66.667% 0}
+[data-title-story]{--patch:100% 0}
+[data-title-new]{--patch:0 33.333%}
+[aria-label=Sound],[data-title-sound]{--patch:33.333% 33.333%}
+
+[aria-label=Pause]{--patch:100% 33.333%}
+[data-pause-open=settings]{--patch:0 66.667%}
+#ui-container .cc.cc :is(.cc-title-tiles,.cc-pause-tiles,.cc-howto-tiles,.cc-hud-corner) .ui-button.ui-button .ui-button-icon{background:var(--badges) var(--patch)/400% 400% no-repeat;border:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 2px 2px #1b17354d)}
+#ui-container .cc :is(.cc-title-tiles,.cc-pause-tiles,.cc-howto-tiles,.cc-hud-corner) .ui-button-icon svg{visibility:hidden}
+#ui-container .cc .cc-hud-corner .ui-button.ui-button .ui-button-icon{width:clamp(22px,2.9vw,40px);height:clamp(22px,2.9vw,40px)}
+#ui-container .cc .cc-hud-corner [aria-label=Sound] .ui-button-icon{scale:1.16}
+#ui-container .cc .cc-hud-corner .ui-button.ui-button:before,#ui-container .cc .cc-hud-corner .ui-button.ui-button:after{display:none}
+#ui-container .cc-title[data-title] .cc-title-tiles .ui-button.ui-button{font-size:clamp(14px,2.45vh,25px);gap:.45em}
+#ui-container .cc-title[data-title] .cc-title-tiles :is([data-title-book],[data-title-howto]) .ui-button.ui-button{font-size:clamp(18px,4vh,42px)}
+#ui-container .cc-title[data-title] .cc-title-tiles .ui-button.ui-button .ui-button-icon{width:1.53em;height:1.53em}
+.cc.cc :is(.cc-pause-inner,.cc-howto-inner,.cc-report-inner,.cc-book-inner,.cc-board-sheet){
+ background:none;border:0;outline:0;box-shadow:none;border-image:url('@project/assets/ui/candle/branding/panel.png') 29% fill / clamp(48px,11vh,110px) / 12px round}
+.cc.cc-hud .cc-goal{
+ background:none;border:0;outline:none;box-shadow:none;color:#352d4e;isolation:isolate}
+/* One cloth surface avoids fractional seams between border-image slices. */
+.cc.cc-hud .cc-goal::before{
+ content:'';position:absolute;inset:-7px;z-index:-1;pointer-events:none;
+ background:url('@project/assets/ui/candle/branding/cloth.png') center/100% 100% no-repeat}
+.cc.cc-subtitles[data-mode] .cc-subtitles-caption,.cc.cc-subtitles .cc-subtitles-caption{
+ background:none;border:0;outline:none;box-shadow:none;border-image:url('@project/assets/ui/candle/branding/cloth.png') 29% fill / clamp(32px,4.2vw,60px) / 7px round;color:#352d4e}
+.cc.cc-hud .cc-goal-kicker{padding-inline:12px}
+.cc.cc-hud .cc-goal{padding-bottom:16px}
+#ui-container .cc :is(.cc-pause-actions,.cc-report-actions,.cc-howto-actions,.cc-book-actions,[data-report-next],[data-report-retry],[data-report-quit]) .ui-button.ui-button,.cc .cc-board-save{background:var(--ribbons) center 11.9%/100% 401% no-repeat;border-radius:0;clip-path:none;color:#fff3d9;padding-inline:clamp(32px,4vw,65px);letter-spacing:.015em}
+#ui-container .cc :is([data-pause-quit],[data-report-quit]) .ui-button.ui-button{background-position:center 90%}
+#ui-container .cc :is(.cc-pause-actions,.cc-report-actions,.cc-howto-actions,.cc-book-actions,[data-report-next],[data-report-retry],[data-report-quit]) .ui-button.ui-button:before,#ui-container .cc :is(.cc-pause-actions,.cc-report-actions,.cc-howto-actions,.cc-book-actions,[data-report-next],[data-report-retry],[data-report-quit]) .ui-button.ui-button:after,.cc .cc-board-save:before,.cc .cc-board-save:after{display:none}
+@media(max-aspect-ratio:1/1){
+ #ui-container .cc-title[data-title] [data-title-play] .ui-button.ui-button{width:min(68vw,38vh);height:min(17vw,9.5vh);font-size:min(8vw,4.5vh)}
+ #ui-container .cc-title[data-title][data-saved=true] [data-title-play] .ui-button.ui-button{font-size:min(3.55vw,2vh)}
+ #ui-container .cc-title[data-title] .cc-title-tiles :is([data-title-book],[data-title-howto]) .ui-button.ui-button{font-size:16px}
+ .cc.cc-title[data-title] .cc-title-bottom{width:97vw}
+ .cc-title[data-title] .cc-title-tiles{display:flex;gap:0 6px;flex-wrap:wrap}
+ .cc-title-tiles [data-title-howto]{order:-1}
+ .cc-title-tiles [data-title-book]{order:-2}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #ui-container .cc-title[data-title] .cc-title-tiles .ui-button.ui-button{font-size:11px}
+ .cc-title[data-title] .cc-title-tiles{margin-top:0}
+ .cc.cc-title[data-title]{gap:1vh}
+}
+#ui-container .cc .cc-hud-corner .ui-button.ui-button .ui-button-icon{display:block!important;flex:none;position:relative}
+
+
+#ui-container .cc-title[data-title] .cc-title-tiles [data-confirm=true] .ui-button.ui-button{color:#ffe5a1}
+@media(max-width:460px){
+ #ui-container .cc-title[data-title] .cc-title-tiles :is([data-title-story],[data-title-new],[data-title-boards]) .ui-button.ui-button{font-size:12px;gap:.3em}
+}
+/* The source logo supplies the exact alpha silhouette inside the O. */
+.cc-title .k-star{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 4px #ffcd39) drop-shadow(0 0 10px #ffae2477);opacity:.72;animation:starBreath 4s ease-in-out infinite}
+.cc-title .k-star i{position:absolute;inset:0;mask:url('@project/assets/ui/candle/branding/kottar.png') center/contain no-repeat;clip-path:ellipse(4.37% 13.1% at 29.17% 44.2%);background:#ffeb62}
+@keyframes starBreath{0%,100%{opacity:.38}50%{opacity:.94}}
+.cc-title:not([data-active=true]) .k-star{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.cc-title .k-star{animation:none}}
+
+.cc.cc-hud .cc-squad [data-order]{pointer-events:auto;cursor:pointer;touch-action:manipulation;width:fit-content}
+.cc.cc-hud .cc-squad [data-order][hidden]{display:none}
+.cc.cc-hud .hat-row i.empty{filter:grayscale(.55)!important;opacity:.82}
+.cc.cc-hud .hat-row i{min-width:36px;white-space:nowrap}
+.cc.cc-hud .crew-actions b{color:#ffe2a2;padding:5px 9px;display:inline-block}
+.cc.cc-hud .music-key{--size:clamp(70px,10vw,135px);min-width:var(--size)}
+.cc.cc-hud .music-key:before{margin:auto}
+.cc.cc-hud .music-key:after{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:var(--size);aspect-ratio:1;border-radius:50%;background:conic-gradient(#ffdc80 var(--wind,0deg),transparent 0);mask:radial-gradient(closest-side,transparent 89%,black 92%)}
+.cc.cc-hud .music-key.waiting:before{filter:saturate(.4) brightness(.8)}
+.cc.cc-hud .time-held:after{content:'Ⅱ';color:#ffdf91;margin-left:5px}
+@media(pointer:coarse),(max-width:600px){
+ .cc.cc-hud .cc-squad .hat-row{display:flex;gap:1px}
+ .cc.cc-hud .cc-squad [data-order]{padding:4px 2px;min-height:23px}
+ .cc.cc-hud .cc-squad .hat-row i:before{width:32px}
+ .cc.cc-hud .cc-squad .hat-row i{font-size:10px;min-width:32px}
+}
+
+.cc.cc-hud .hat-row i{position:relative}
+.cc.cc-hud .hat-row i[data-key]:not([data-key=""]):after{content:attr(data-key);position:absolute;right:0;top:0;font-size:.87em;color:#fff3c8;text-shadow:0 1px 3px #14142c,0 0 4px #201737}
+.cc.cc-hud .cc-squad .hat-row i.empty{filter:saturate(.55) brightness(.9)!important}
+.cc.cc-hud .cc-squad .hat-row i.empty:before{opacity:.93}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ .cc.cc-hud .cc-squad{height:fit-content;bottom:auto}
+ .cc.cc-hud .cc-squad .hat-row{flex-basis:100%;justify-content:center}
+ .cc.cc-hud .cc-squad .hat-row i{min-width:40px}
+}
+
+.cc.cc-hud .cc-squad:not([data-device="touch"]) .music-key{display:block}
+.cc.cc-hud .cc-squad[data-device="touch"] .music-key{display:none}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ .cc.cc-hud .cc-squad .hat-row{flex-basis:auto;align-items:center}
+ .cc.cc-hud .cc-squad .crew-actions{align-self:center}
+ .cc.cc-hud .cc-squad em:not(:empty){flex-basis:100%;text-align:center}
+}
+
+.cc.cc-hud .gift-status:not(:empty){position:fixed;left:50%;top:8vh;transform:translateX(-50%);color:#ffefbe;font-weight:800;white-space:nowrap;text-shadow:0 1px 4px #341c23,0 0 6px #351b2e;pointer-events:none}
+@media(pointer:coarse),(max-width:650px){.cc.cc-hud .gift-status:not(:empty){position:static;transform:none;flex-basis:100%;text-align:center}}
+
+/* Winter appliques. Each atlas has four columns of 192px square patches. */
+.cc{--winter-hud:url('@project/assets/ui/candle/branding/hud-winter.webp')}
+#ui-container .cc [data-muted=true] [aria-label=Sound],#ui-container .cc[data-muted=true] [aria-label=Sound],#ui-container .cc[data-muted=true] [data-title-sound]{--patch:66.667% 33.333%}
+.cc.cc-hud .cc-dial-text:before {background-position:0 33.333%}
+.cc .cc-art-wick,.cc.cc-hud .cc-count .cc-art-wick{background:var(--winter-hud) 33.333% 33.333%/400% 400% no-repeat}
+.cc .cc-art-locket,.cc [data-title-record-icon]{background:var(--winter-hud) 33.333% 66.667%/400% 400% no-repeat}
+.cc [data-title-record-icon] svg{display:none}
+.cc .cc-art-pumpkin{background:var(--winter-hud) 66.667% 33.333%/400% 400% no-repeat}
+.cc .cc-art-music-box,.cc .music-key:before{background:var(--winter-hud) 0 66.667%/400% 400% no-repeat}
+.cc .hat-row i:nth-child(2):before{background-position:33.333% 0}
+.cc .hat-row i:nth-child(3):before{background-position:66.667% 0}
+.cc .hat-row i:nth-child(4):before{background-position:100% 0}
+.cc.cc-hud .cc-goal-row[data-art=gift]:before{background-position:66.667% 33.333%}
+.cc.cc-hud .cc-goal-row[data-art=lamp]:before{background-position:100% 33.333%}
+.cc.cc-hud .cc-goal-row[data-art=yarn]:before{background-position:33.333% 100%}
+.cc.cc-hud .cc-goal-row[data-art=sleigh]:before{background-position:100% 100%}
+.cc.cc-hud .cc-goal-row[data-art=bell]:before{background-position:66.667% 100%}
+.cc.cc-hud .cc-goal-row[data-art=star]:before{background-position:33.333% 66.667%}
+.cc.cc-hud .cc-goal-row[data-art=heart]:before{background-position:100% 66.667%}
+.cc.cc-hud .cc-goal-row[data-art=fir]:before{background-position:0 100%}
+.cc.cc-hud .cc-goal-row[data-art=note]:before{background:var(--badges) 66.667% 100%/400% 400% no-repeat}
+.cc.cc-hud .cc-goal-row[data-done=true]:before{background:var(--badges) 0 100%/400% 400% no-repeat}
+.cc .cc-keepsake-picture{filter:drop-shadow(0 2px 2px #6533204d)}
+.cc .winter-mystery{display:block;width:62%;height:62%;background:var(--badges) 33.333% 0/400% 400% no-repeat}
+.cc .cc-book-reward:before{content:'';display:block;width:26px;height:26px;background:var(--winter-hud) 33.333% 66.667%/400% 400% no-repeat;filter:drop-shadow(0 0 3px var(--charm-color))}
+.cc .cc-book-reward:has(button:disabled):before{background:var(--badges) 100% 66.667%/400% 400% no-repeat}
+
+.cc .cc-work-lock{background:var(--badges) 100% 66.667%/400% 400% no-repeat}
+.cc .cc-work-cup{background:var(--winter-hud) 100% 100%/400% 400% no-repeat}
+.cc .cc-work-glyph>*,.cc .cc-roll-icon>*{visibility:hidden}
+.cc .cc-roll-icon{background:var(--winter-hud) 66.667% 66.667%/400% 400% no-repeat}
+.cc.cc-hud .hat-row i:before{margin:auto}
+.cc.cc-hud .hat-row i[data-key]:not([data-key=""]):after{background:#422134cf;border:1px solid #ffe2ad9c;border-radius:50%;width:1.24em;line-height:1.24em}
+
+.cc.cc-hud .cc-squad{--tune-art:url('@project/assets/ui/candle/branding/command-homecoming.webp')}
+.cc.cc-hud .cc-squad[data-tune="1"]{--tune-art:url('@project/assets/ui/candle/branding/command-march.webp')}
+.cc.cc-hud .cc-squad[data-tune="2"]{--tune-art:url('@project/assets/ui/candle/branding/command-waltz.webp')}
+.cc.cc-hud .cc-squad[data-tune="3"]{--tune-art:url('@project/assets/ui/candle/branding/command-lullaby.webp')}
+.cc.cc-hud .cc-squad[data-tune="4"]{--tune-art:url('@project/assets/ui/candle/branding/command-carol.webp')}
+.cc.cc-hud .cc-squad :is([data-order=tune],[data-order=rush]){
+ display:flex;align-items:center;gap:.42em;line-height:1.16;font-size:1.07em;margin:2px 0;min-height:2em;max-width:100%;text-shadow:0 1px 3px #221128,0 0 5px #201629}
+.cc.cc-hud .cc-squad :is([data-order=tune],[data-order=rush]):before{
+ content:'';flex:0 0 2em;height:2em;background:var(--tune-art) center/contain no-repeat;filter:drop-shadow(0 2px 2px #30192480)}
+.cc.cc-hud .cc-squad [data-order=rush]:before{background-image:url('@project/assets/ui/candle/branding/command-rush.webp')}
+.cc.cc-hud .cc-squad[data-keys=true] :is([data-order=tune],[data-order=rush]):after{
+ content:'T';order:-1;flex:0 0 1.9em;line-height:1.9em;background:url('@project/assets/ui/candle/branding/command-key-t.webp') center/contain no-repeat;color:#fff6da;font-size:1em;text-align:center;filter:drop-shadow(0 2px 2px #2b122975)}
+.cc.cc-hud .cc-squad[data-keys=true] [data-order=rush]:after{content:'R';background-image:url('@project/assets/ui/candle/branding/command-key-r.webp')}
+.cc.cc-hud .cc-squad [data-order=rush].resting:before{filter:saturate(.45)}
+.cc.cc-hud .cc-squad .music-key{pointer-events:auto;cursor:pointer;touch-action:none;user-select:none}
+.cc.cc-hud .music-key kbd{display:grid;place-items:center;margin:0 auto;width:5.8em;height:1.8em;box-sizing:border-box;border:none;box-shadow:none;letter-spacing:.04em;padding:0 0 .05em;color:#fff4d9;font:inherit;line-height:1;background:url('@project/assets/ui/candle/branding/command-key-space.webp') center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px #32152888)}
+.cc.cc-hud .cc-squad[data-keys=false] .music-key kbd,.cc.cc-hud .music-key small:empty{display:none}
+.cc.cc-hud .music-key small{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#ffedbc}
+.cc.cc-hud .music-key.playing kbd,.cc.cc-hud .cc-squad [data-order]:active:after{transform:scale(.94);filter:brightness(1.18) drop-shadow(0 0 4px #ffb958)}
+.cc.cc-hud .music-key.playing:before{filter:drop-shadow(0 0 7px #ffd480)}
+@media(max-height:500px){.cc.cc-hud .cc-squad :is([data-order=tune],[data-order=rush]){font-size:11px;min-height:20px;margin:0}}
+
+/* Keep the same call control on the touch overlay and keyboard HUD. */
+.cc.cc-hud .cc-squad .music-key:before,.cc .cc-call-button .cc-art-music-box{
+ background:url('@project/assets/ui/valley/kalimba.webp') center/contain no-repeat;
+}
+.cc.cc-hud .cc-count .cc-art-wick{
+ background:url('@project/assets/ui/valley/ember.webp') center/contain no-repeat;
+}
+
+.cc .vf-settings{pointer-events:auto;box-sizing:border-box;width:min(420px,92vw);max-height:90dvh;overflow:auto;padding:24px;color:#fff3d8;background:#13243e;border:2px solid #e9bd81;border-radius:24px;font:inherit;text-align:center;outline:1px dashed #dfbc8d;outline-offset:-9px}
+.cc .vf-settings::backdrop{background:#091229ad}
+.cc .vf-settings h2{margin:0 0 14px;font-size:clamp(20px,4vh,32px)}
+.cc .vf-settings button{background:#9d273b;color:#ffefd5;border:1px solid #f9d4a2;padding:7px 28px;border-radius:22px;font:inherit;cursor:pointer}
+.cc .vf-mix{display:grid;gap:clamp(4px,1.4vh,12px);width:min(100%,360px);margin:8px auto 14px;color:#fff3d8;font-size:clamp(13px,2.3vh,18px);text-align:left;line-height:1.25;pointer-events:auto}
+.cc .vf-mix label{display:grid;align-items:center;grid-template-columns:6.5em 1fr 3em;gap:6px}
+.cc .vf-mix input{width:100%;min-width:0;accent-color:#f6be68;cursor:pointer;touch-action:pan-y}
+.cc .vf-mix output{text-align:right}
+
+.cc.cc-hud .cc-squad .music-key::before,.cc .cc-call-button .cc-art-music-box{filter:drop-shadow(0 0 5px var(--valley-pin,transparent))}
+.cc.cc-hud .cc-squad .music-key.playing::before{filter:drop-shadow(0 0 9px var(--valley-pin,#ffd480))}
+
+.cc .cc-title-record [data-journal]{pointer-events:auto;cursor:pointer;font:inherit;font-size:clamp(12px,1.5vw,16px);background:none;color:#fff2cc;border:0;padding:5px 2px}
+.cc [data-journal]:hover{color:white;text-decoration:underline}
+.cc .vf-journal [data-log]{text-align:left;font-size:16px;line-height:1.35;text-transform:none;letter-spacing:normal}
+.cc .vf-journal h3{font-size:17px;margin:14px 0 3px;color:#ffe3a1}
+.cc .vf-journal p{margin:0 0 12px}
+.cc .vf-journal strong{color:#95eddc}
+
+.cc-title[data-title] .cc-logo{width:min(100%,54vh);aspect-ratio:3/2;margin-inline:auto}
+.cc .cc-cinema-logo-mark,.cc .cc-credits-mark{aspect-ratio:3/2;max-width:78vh}
+.cc .cc-cinema-logo[data-flame] .cc-cinema-logo-mark::after{display:none}

@@ -1,0 +1,152 @@
+.cc-navigation, .cc-work-labels { position: absolute; inset: 0; pointer-events: none; }
+.cc-navigation { transition: opacity 0.6s ease, filter 0.6s ease; }
+/* The map: no frame or panel; it fades into the scene at its edges (see NightMap), tucked into the top right corner. */
+.cc-night-map { position: absolute; right: max(-14px, calc(env(safe-area-inset-right) - 30px)); top: max(4px, env(safe-area-inset-top)); width: clamp(189px, 18vw, 252px); aspect-ratio: 1; }
+#ui-container .cc-night-map .ui-minimap { position: relative; inset: auto; z-index: auto; width: 100%; height: 100%; min-width: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
+#ui-container .cc-night-map canvas { display: block; width: 100%; height: 100%; border-radius: 0; }
+/*
+ * Over a job in the woods, a medallion (Oct 12 2026): dark glass in a gold ring of one segment per Wick the job takes,
+ * lit as each arrives, the number it takes beside a Wick, an ember glow rising inside as the crew works it, and a small
+ * diamond under it pointing at the job. A padlock for a gate not yet loosened, a teacup at the ferry's step.
+ */
+.cc-work-label { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; align-items: center; --work: 0; }
+.cc-work-label[hidden] { display: none; }
+.cc-work-label::after { content: ''; width: 5px; height: 5px; margin-top: 4px; transform: rotate(45deg); background: var(--gold); box-shadow: 0 0 8px rgba(255, 175, 80, 0.9); }
+.cc-work {
+  position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 42%, rgba(255,247,220,.98), rgba(255,225,164,.98) 66%, rgba(193,112,45,.98) 67%, rgba(101,48,29,.98) 74%, rgba(255,204,112,.92) 76%, rgba(112,58,32,.96) 80%, transparent 81%), linear-gradient(145deg,#fff2c7,#d98b46);
+  border: 2px solid #ffe7aa;
+  box-shadow: 0 0 0 1px rgba(108,53,31,.85), 0 0 0 4px rgba(241,175,75,.7), 0 4px 12px rgba(33,17,12,.58);
+  transition: opacity 180ms ease, transform 180ms ease, filter 180ms ease;
+}
+.cc-work::before { content:''; position:absolute; inset:7px; border-radius:50%; border:1px dashed rgba(148,77,37,.54); pointer-events:none; }
+.cc-work::after { content:'✦'; position:absolute; right:5px; top:4px; color:#fff4c8; font-size:9px; text-shadow:0 0 6px #ffb34f; pointer-events:none; }
+/* The work's progress: ember light rising from the medallion's foot. */
+.cc-work-heat {
+  position: absolute; inset: 6px; border-radius: 50%; overflow: hidden; pointer-events: none;
+  background: linear-gradient(to top, rgba(255,133,43,.42), rgba(255,190,90,.18) var(--edge,60%), rgba(255,190,90,0) 100%);
+  clip-path: inset(calc((1 - var(--work)) * 100%) 0 0 0); transition: clip-path 180ms linear;
+}
+.cc-work-ring { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); overflow: visible; }
+.cc-work-ring circle { fill: none; stroke-width: 3.4; transition: stroke-dasharray 200ms ease-out; }
+.cc-work-track { stroke: rgba(112,58,32,.45); }
+.cc-work-fill { stroke: #fff0a8; filter: drop-shadow(0 0 3px rgba(255,177,69,.95)); }
+.cc-work-body { position: relative; display: flex; align-items: center; justify-content: center; gap: 2px; color: #6c3826; }
+.cc-work-icon { width: 19px; height: 25px; margin-left: -2px; filter: drop-shadow(0 0 5px rgba(255, 160, 60, 0.6)); }
+/* Two digits (a gate's 12, 22, 32): the Wick a little smaller so both fit inside the ring. */
+.cc-work-label[data-digits='2'] .cc-work-icon { width: 15px; height: 20px; }
+.cc-work-label[data-digits='2'] .cc-work-count { font-size: 15px; }
+.cc-work-count {
+  font-size: 18px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: #6c3826;
+  text-shadow: 0 1px 0 #fff8dc;
+}
+.cc-work-label[data-kind='lock'] .cc-work { background: radial-gradient(circle,#fff4d0 0 64%,#cb7b3c 66% 76%,transparent 78%); }
+.cc-work-glyph { display: none; width: 15px; height: 15px; color: var(--gold); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)); }
+.cc-work-label[data-kind='lock'] .cc-work-icon, .cc-work-label[data-kind='cup'] .cc-work-icon { display: none; }
+.cc-work-label[data-kind='lock'] .cc-work-lock, .cc-work-label[data-kind='cup'] .cc-work-cup { display: block; }
+/* Not yet loosened: quieter, its ring dotted. */
+.cc-work-label[data-kind='lock'] .cc-work { opacity: 0.82; }
+.cc-work-label[data-kind='lock'] .cc-work-lock { width: 14px; height: 14px; color: rgba(247, 236, 214, 0.8); }
+.cc-work-label[data-kind='lock'] .cc-work-track { stroke-dasharray: 1.6 3.2 !important; stroke-linecap: round; }
+.cc-work-label[data-kind='lock'] .cc-work-count { color: rgba(247, 236, 214, 0.8); }
+/* Held shut by a lane puzzle: the padlock alone, larger (the puzzle's prompt says what it wants). */
+.cc-work-label[data-digits='0'] .cc-work-lock { width: 20px; height: 20px; }
+.cc-work-label[data-kind='cup'] .cc-work-cup { width: 26px; height: 26px; }
+.cc-work-label[data-kind='cup'] .cc-work-track { stroke: rgba(241, 200, 121, 0.55); }
+/* Every Wick there: the whole ring lit, the medallion glowing and breathing a little. */
+.cc-work-label[data-kind='wick'][data-ready='true'] .cc-work {
+  box-shadow: 0 0 0 1px rgba(255, 214, 140, 0.6), 0 0 16px rgba(255, 168, 70, 0.6), 0 3px 10px rgba(0, 0, 0, 0.5);
+  animation: cc-work-breathe 1.6s ease-in-out infinite;
+}
+.cc-work-label[data-kind='wick'][data-ready='true'] .cc-work-fill { stroke: #fff1cc; }
+.cc-work-label[data-kind='wick'][data-ready='true'] .cc-work-count { color: #fff6df; }
+.cc-work-label[data-ready='true']::after { background: var(--gold-bright); box-shadow: 0 0 10px rgba(255, 190, 90, 1); }
+@keyframes cc-work-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (pointer: coarse), (max-width: 760px) {
+  .cc-work { width: 44px; height: 44px; }
+  .cc-work-count { font-size: 16px; }
+  .cc-work-icon { width: 16px; height: 21px; }
+  .cc-work-label[data-digits='2'] .cc-work-icon { width: 13px; height: 17px; }
+  .cc-work-label[data-digits='2'] .cc-work-count { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .cc-work-label[data-kind='wick'][data-ready='true'] .cc-work { animation: none; } }
+.cc-hud[data-prologue='true'] .cc-navigation { display: none; }
+@media (max-width: 760px) { .cc-night-map { width: clamp(135px, 34.2vw, 171px); } }
+@media (max-height: 520px) { .cc-night-map { width: clamp(108px, 23.4vh, 135px); } }
+
+.cc-gift-hats, .cc-work-label[data-gift] .cc-work-icon, .cc-work-label[data-gift]::after { display:none; }
+.cc-work-label[data-gift] { padding-bottom:6px; }
+.cc-work-label[data-gift] .cc-gift-hats { display:grid; grid-template-columns:repeat(2,13px); align-items:center; }
+.cc-gift-hats i { width:13px; height:13px; background:var(--winter-hud) 0 0/400% 400% no-repeat; filter:drop-shadow(0 1px 1px #64261280); }
+.cc-gift-hats i:nth-child(2) { background-position:33.33333% 0; }
+.cc-gift-hats i:nth-child(3) { background-position:66.66667% 0; }
+.cc-gift-hats i:nth-child(4) { background-position:100% 0; }
+.cc-work-label[data-gift] .cc-gift-hats[data-colors="1"] { grid-template-columns:26px; }
+.cc-gift-hats[data-colors="1"] i { width:26px; height:26px; }
+.cc-work-label[data-gift] .cc-work-body { gap:1px; }
+
+/* World anchors stay on the fallen Kottar as the camera turns. */
+.cc .kt-care{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.cc .kt-care:not([data-hp="0"]) :is(.kt-help,.kt-breath),.cc .kt-care[data-hp="0"] .kt-hearts{display:none}
+.cc .kt-hearts{position:absolute;bottom:1px;left:0;transform:translateX(-50%);font:900 13px/1.2 Arial;letter-spacing:1px;color:#eb423e;white-space:nowrap;-webkit-text-stroke:.65px #fff0bd;filter:drop-shadow(0 1px 2px #491727)}
+.cc .kt-care[data-hp="1"] .kt-hearts{background:linear-gradient(90deg,#ef4138 33%,#71454d 33%);background-clip:text;color:transparent}
+.cc .kt-care[data-hp="2"] .kt-hearts{background:linear-gradient(90deg,#ef4138 66%,#71454d 66%);background-clip:text;color:transparent}
+.cc .kt-help{
+  position:absolute;bottom:0;left:0;width:clamp(64px,5vw,80px);aspect-ratio:256/234;
+  transform:translateX(-50%);display:grid;place-items:center;box-sizing:border-box;
+  padding-bottom:clamp(10px,.8vw,13px);
+  color:#972737;font-size:clamp(16px,1.25vw,20px);font-weight:900;line-height:1;
+  letter-spacing:-.35px;text-shadow:0 1px #fff8e4;
+  background:url('@project/assets/ui/candle/branding/help-wool.webp') center/100% 100% no-repeat;
+  filter:drop-shadow(0 1px 1px #6b3025aa) drop-shadow(0 3px 4px #32183155);
+}
+.cc .kt-help:after{
+  content:'';position:absolute;top:62%;left:29%;width:42%;height:3px;border-radius:3px;
+  opacity:clamp(0,calc(var(--warm)*20),1);
+  background:linear-gradient(90deg,#498345 calc(var(--warm)*100%),#dbbb8a 0);
+}
+.cc .kt-breath{position:absolute;left:9px;top:5px}
+.cc .kt-breath i{position:absolute;width:14px;height:10px;opacity:0;background:radial-gradient(ellipse,#fff 8%,#fffdf5a8 42%,transparent 72%);animation:kt-exhale 1.55s ease-out infinite;animation-delay:var(--phase)}
+.cc .kt-breath i:nth-child(2){animation-delay:calc(var(--phase) + .15s);top:2px}
+.cc .kt-breath i:nth-child(3){animation-delay:calc(var(--phase) + .29s);top:-2px}
+@keyframes kt-exhale{0%{transform:translate(0,0) scale(.45);opacity:0}18%{opacity:.89}75%,100%{transform:translate(16px,-23px) scale(1.9);opacity:0}}
+.cc .kt-rescue-time{position:absolute;top:13%;left:50%;transform:translateX(-50%);background:#882b32f5;border:2px solid #ffe2aa;outline:1px dashed #ffd9a6;outline-offset:-5px;box-shadow:0 3px 10px #28121e66;border-radius:22px;padding:10px 20px;color:#fff5d9;font-weight:800;text-align:center;font-size:clamp(12px,1.6vw,18px)}
+@media(prefers-reduced-motion:reduce){.cc .kt-breath i{animation:none}}
+
+.cc .kt-care[data-compact] .kt-help{width:50px;padding-bottom:8px;font-size:13px}
+.cc .kt-care[data-quiet] .kt-help{visibility:hidden}
+.cc .kt-breath{filter:drop-shadow(0 1px 2px #86a8ce77)}
+
+.kt-action-hint:not([hidden]) {
+  position:absolute;display:flex;align-items:center;gap:6px;pointer-events:none;
+  transform:translate(-50%,-100%);white-space:nowrap;z-index:4;
+  background:linear-gradient(#fff5d8,#ffe4b9);color:#662335;font-size:15px;font-weight:800;
+  border:2px solid #fff8e3;border-radius:22px;padding:4px 12px 4px 5px;
+  box-shadow:0 0 0 1.5px #804229,0 4px 9px #29142669;text-shadow:none;
+}
+.kt-action-hint kbd {
+  font:inherit;font-size:14px;min-width:21px;padding:0 5px;box-sizing:border-box;
+  line-height:21px;text-align:center;color:#fff6dc;background:#a02a37;
+  border-radius:14px;outline:1px dashed #f6ba86;outline-offset:-2px;
+}
+.kt-action-hint::after {
+  content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:6px solid transparent;border-top:8px solid #fff2cc;
+  filter:drop-shadow(0 2px 0 #804229);
+}
+
+.kt-quest-glow:not([hidden]) {
+  position:absolute;inset:0 auto auto 0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(ellipse,#fff1a746 0%,#ffc04873 31%,#ff9e3026 52%,transparent 71%);
+}
+.kt-action-hint { white-space:nowrap; }
+
+/* Same 36-unit dial and round cap as the cinematic hold control. */
+.kt-vital {position:absolute;left:0;top:0;width:30px;height:30px;pointer-events:none}
+.kt-vital.kt-guard {width:36px;height:36px}
+.kt-vital svg {display:block;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+.kt-vital circle {fill:none;stroke-width:3;stroke:rgba(77,43,31,.62)}
+.kt-vital circle+circle {stroke:#ffdf53;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--missing);
+  filter:drop-shadow(0 0 1px #fff49a) drop-shadow(0 0 4px #ffad18);
+  transition:stroke-dashoffset .18s ease-out}
+@media(max-width:700px){.kt-vital{width:23px;height:23px}.kt-vital.kt-guard{width:28px;height:28px}}

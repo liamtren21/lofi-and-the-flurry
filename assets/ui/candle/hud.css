@@ -1,0 +1,377 @@
+.cc-hud { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.6s ease, filter 0.6s ease; }
+/*
+ * While the opening's title is up nothing else shows (Oct 13 2026, Ricardo: "when we show the logo, have the UI hidden
+ * until the logo is gone"): the HUD (the prologue's sound and pause), the map and the subtitles step away under it, and
+ * come back once it has gone.
+ */
+#ui-container:has(.cc-cinema-logo:not([data-stage='off'])) :is(.cc-hud, .cc-navigation, .cc-subtitles, .cc-touch) { opacity: 0 !important; filter: blur(8px); }
+.cc-hud[data-prologue='true'] .cc-dial, .cc-hud[data-prologue='true'] .cc-goal { display: none; }
+.cc-hud[data-prologue='true'] .cc-hud-corner { top: max(18px, env(safe-area-inset-top)); }
+.cc-hud[data-prologue='false'] .cc-dial { animation: cc-detail-arrive 0.45s var(--ease-settle) both; }
+.cc-foe:not([hidden]) { animation: cc-detail-arrive 0.35s var(--ease-settle) both; }
+
+/*
+ * The hour's dial: a half-moon of night sky under a gold rim, gold ticks for every ten minutes outside its track, the
+ * hour's start at the left and the bell that ends it at the right. The moon rides the arc toward the bell, leaving a
+ * thin gold trail; the last stretch is ember red, and once the warning bell has tolled it glows and the bell swings.
+ */
+.cc-dial { position: absolute; left: max(16px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); width: 184px; }
+.cc-dial-face { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.55)); }
+.cc-dial-plate { opacity: 0.9; }
+.cc-dial-rim { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.cc-dial-inner { fill: none; stroke: rgba(241, 200, 121, 0.2); stroke-width: 0.8; }
+.cc-dial-star { fill: #fff1d2; opacity: 0.75; }
+.cc-dial-track { fill: none; stroke: rgba(3, 3, 10, 0.72); stroke-width: 7; stroke-linecap: round; }
+.cc-dial-done { fill: none; stroke: rgba(241, 200, 121, 0.8); stroke-width: 2.4; stroke-linecap: round; }
+.cc-dial-late { fill: none; stroke: #a8402c; stroke-width: 7; stroke-linecap: round; opacity: 0.9; transform-box: fill-box; transform-origin: center; }
+.cc-dial-ticks line { stroke: rgba(241, 200, 121, 0.6); stroke-width: 1.4; stroke-linecap: round; }
+.cc-dial-ticks line.major { stroke: #f1c879; stroke-width: 2.2; }
+.cc-dial-bell path, .cc-dial-bell circle { fill: #f1c879; }
+.cc-dial-bell .cc-dial-bell-loop { fill: none; stroke: #f1c879; stroke-width: 1.2; }
+.cc-dial-bell-swing { transform-box: fill-box; transform-origin: 50% 0%; }
+.cc-dial-moon path { fill: #fff0c6; }
+.cc-dial-moon-glow { fill: rgba(255, 228, 160, 0.26); }
+/* Positioned: the face's drop-shadow filter paints it in a later layer, which would otherwise cover this text. */
+.cc-dial-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; margin-top: -41px; line-height: 1; text-shadow: 0 1px 2px rgba(4, 3, 10, 0.9); }
+.cc-dial-night { font-size: 10px; font-weight: 700; letter-spacing: 0.32em; text-indent: 0.32em; color: var(--gold); }
+.cc-dial-time { margin-top: 4px; font-size: 20px; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); }
+.cc-dial[data-urgent='true'] .cc-dial-late { stroke: #ff5a3c; opacity: 1; animation: cc-pulse 0.8s ease-in-out infinite; filter: drop-shadow(0 0 4px rgba(255, 90, 60, 0.8)); }
+.cc-dial[data-urgent='true'] .cc-dial-time { color: #ffad8a; }
+.cc-dial[data-urgent='true'] .cc-dial-bell path, .cc-dial[data-urgent='true'] .cc-dial-bell circle { fill: #ffd28a; }
+.cc-dial[data-urgent='true'] .cc-dial-bell-swing { animation: cc-bell-swing 0.7s ease-in-out infinite; }
+@keyframes cc-bell-swing { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+
+/*
+ * The counts right under the dial, one under the other (Oct 11 2026, Ricardo: "cleanly below each other. Now it looks
+ * cramped"; left-aligned under the dial's left end): the Wicks with you of all your Wicks, then the keepsakes found.
+ * Each row an icon in a fixed box, so the numbers line up. (No pumpkin count: an hour that asks for pumpkins counts
+ * them in its goal.)
+ */
+.cc-counts { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: max-content; align-self: flex-start; margin: 8px 0 0 14px; white-space: nowrap; text-shadow: 0 1px 2px rgba(4, 3, 8, 0.95), 0 0 12px rgba(4, 3, 8, 0.8); }
+.cc-count { display: grid; grid-template-columns: 28px auto auto; align-items: center; column-gap: 7px; }
+.cc-count > .cc-art-icon { justify-self: center; }
+.cc-count .cc-art-icon { width: 26px; height: 28px; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75)); }
+.cc-count .cc-art-wick { width: 22px; height: 29px; filter: drop-shadow(0 0 6px rgba(255, 160, 60, 0.5)); }
+.cc-count b { font-size: 24px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+.cc-count small { align-self: flex-end; margin: 0 0 2px -2px; font-size: 14px; color: rgba(241, 200, 121, 0.72); }
+.cc-count[data-bump='true'] b { animation: cc-pulse 0.35s ease; }
+.cc-count[data-low='true'] b { color: var(--danger); }
+/*
+ * The crew is the Keeper's life (`KEEPER.blows`): Wicks put out shake the count red and rise off it as "−N"; down to
+ * a few, the count beats.
+ */
+.cc-count { position: relative; }
+.cc-count[data-hurt='true'] { animation: cc-crew-hurt 0.6s ease; }
+.cc-count[data-hurt='true'] b { color: var(--danger); transition: color 0.6s ease; }
+.cc-count[data-low='true'] > .cc-art-icon { animation: cc-crew-beat 0.9s ease-in-out infinite; }
+.cc-loss { position: absolute; left: 36px; top: -4px; font-size: 17px; font-weight: 700; color: var(--danger); opacity: 0; pointer-events: none; }
+.cc-count[data-hurt='true'] .cc-loss { animation: cc-crew-loss 1.3s ease-out; }
+@keyframes cc-crew-hurt { 0% { transform: scale(1.18); } 20% { transform: translateX(-4px) rotate(-3deg); } 40% { transform: translateX(4px) rotate(2deg); } 60% { transform: translateX(-2px); } 100% { transform: none; } }
+@keyframes cc-crew-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.16); } 30% { transform: scale(1.02); } 45% { transform: scale(1.1); } }
+@keyframes cc-crew-loss { 0% { opacity: 0; transform: translateY(6px); } 15% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-22px); } }
+
+/*
+ * The hour's goal, at the right of the view halfway down: no card, just the words with a soft shadow behind them
+ * (they float over the woods), right-aligned against the edge. A small gold kicker, one clear line and a thin line of
+ * progress. Done, it glows gold; late, the kicker turns red.
+ */
+.cc-goal {
+  position: absolute; right: max(24px, calc(env(safe-area-inset-right) + 16px)); top: calc(max(4px, env(safe-area-inset-top)) + clamp(210px, 20vw, 280px) - 4px);
+  width: min(300px, 30vw); text-align: right; transition: opacity 0.3s ease, translate 0.4s var(--ease-settle), filter 0.3s ease;
+}
+/* Kottar's hour notice. Its paper-and-star frame belongs to the Christmas village. */
+.kt-hour-notice {
+  min-height: 112px;
+  padding: 28px 27px 24px 29px;
+  border: 0;
+  border-radius: 0;
+  background: url('./kottar-hour-frame.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 8px 18px rgba(8, 5, 20, 0.42));
+}
+.kt-hour-notice::before, .kt-hour-notice::after { content: ''; position: absolute; pointer-events: none; }
+.kt-hour-notice::before { inset: 0; }
+.kt-hour-notice::after { right: 8%; top: 8%; width: 8px; height: 8px; border-radius: 50%; background: #fff1b5; box-shadow: 0 0 12px 4px rgba(255, 208, 101, .72); animation: kt-hour-sparkle 1.8s ease-in-out infinite; }
+.kt-hour-spark { display: none; }
+.kt-hour-notice .cc-goal-kicker, .kt-hour-notice .cc-goal-text, .kt-hour-notice .cc-goal-rows { position: relative; z-index: 1; }
+.kt-hour-notice .cc-goal-kicker { color: #ffd98c; letter-spacing: 1.8px; }
+.kt-hour-notice .cc-goal-text, .kt-hour-notice .cc-goal-row-text { text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 12px rgba(255, 194, 109, .18); }
+@keyframes kt-hour-sparkle { 0%, 100% { opacity: .55; transform: scale(.88) rotate(0deg); } 50% { opacity: 1; transform: scale(1.12) rotate(12deg); } }
+.cc-goal[data-hushed='true'] { opacity: 0; translate: 8px 0; filter: blur(8px); }
+.cc-goal-kicker { display: block; font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold); opacity: 0.86; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); }
+.cc-goal-text {
+  margin: 5px 0 0; font-size: 19px; line-height: 1.28; color: #f6f1e4; letter-spacing: 0.2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 0, 0, 0.45);
+  transition: color 0.6s ease, text-shadow 0.6s ease;
+}
+.cc-goal-progress { display: flex; align-items: center; justify-content: flex-end; gap: 9px; margin-top: 9px; }
+.cc-goal-progress[hidden] { display: none; }
+.cc-goal-progress i { position: relative; width: min(140px, 60%); height: 3px; border-radius: 2px; background: rgba(214, 228, 255, 0.2); overflow: hidden; box-shadow: 0 0 8px rgba(0, 0, 0, 0.6); }
+.cc-goal-progress i::after { content: ''; position: absolute; inset: 0; width: var(--done, 0%); border-radius: 2px; background: linear-gradient(90deg, #ffb24a, #ffe08f); transition: width 0.4s ease; }
+.cc-goal-progress b { font-size: 13px; font-variant-numeric: tabular-nums; color: #ffe3af; white-space: nowrap; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
+.cc-goal[data-done='true'] .cc-goal-text { color: #ffe2a0; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 16px rgba(255, 170, 60, 0.55); }
+.cc-goal[data-urgent='true'] .cc-goal-kicker { color: #ff8a7a; }
+.cc-goal[data-bump='true'] { animation: cc-goal-bump 0.5s ease; }
+@keyframes cc-goal-bump { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.05); } }
+/*
+ * Two goals (the story's and the lanterns, Oct 12 2026, Ricardo: "the 2 separated real goals", both needed to end the
+ * hour): each its own row as the single goal is (its words, then its count on a thin line of progress), a small diamond
+ * after the words, hollow while open and lit gold once done; the done one glows and steps back a little.
+ */
+.cc-goal[data-rows='true'] .cc-goal-text { display: none; }
+.cc-goal-rows { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.cc-goal-rows[hidden] { display: none; }
+.cc-goal-row { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; transition: opacity 0.5s ease; }
+.cc-goal-row-text {
+  display: inline-flex; align-items: center; gap: 9px; font-size: 18px; line-height: 1.25; color: #f6f1e4; letter-spacing: 0.2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 0, 0, 0.45);
+}
+.cc-goal-row-text::after { content: ''; flex: none; width: 7px; height: 7px; transform: rotate(45deg); border: 1.5px solid var(--gold-line); box-sizing: border-box; }
+.cc-goal-row-meter { display: flex; align-items: center; justify-content: flex-end; gap: 9px; width: 100%; }
+.cc-goal-row-meter i { position: relative; width: min(120px, 55%); height: 3px; border-radius: 2px; background: rgba(214, 228, 255, 0.2); overflow: hidden; box-shadow: 0 0 8px rgba(0, 0, 0, 0.6); }
+.cc-goal-row-meter i::after { content: ''; position: absolute; inset: 0; width: var(--done, 0%); border-radius: 2px; background: linear-gradient(90deg, #ffb24a, #ffe08f); }
+.cc-goal-row-meter b { font-size: 13px; font-variant-numeric: tabular-nums; color: #ffe3af; white-space: nowrap; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
+.cc-goal-row[data-done='true'] { opacity: 0.72; }
+.cc-goal-row[data-done='true'] .cc-goal-row-text { color: #ffe2a0; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 16px rgba(255, 170, 60, 0.55); }
+.cc-goal-row[data-done='true'] .cc-goal-row-text::after { border-color: #ffe2a6; background: #f1c879; box-shadow: 0 0 8px rgba(255, 175, 80, 0.85); }
+.cc-goal-row[data-bump='true'] { animation: cc-goal-bump 0.5s ease; }
+
+/* Sound and pause: two plain icons in the top right corner over the map's faded corner. Above the cutscene bars. */
+.cc-hud-corner {
+  z-index: 7; position: absolute; right: max(10px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top));
+  display: flex; gap: 2px; pointer-events: auto;
+}
+#ui-container .cc .cc-hud-corner .ui-button.ui-button { flex: none; width: 40px; min-width: 0; height: 40px; aspect-ratio: 1; padding: 0; gap: 0; justify-content: center; align-items: center; letter-spacing: 0; color: rgba(247, 236, 214, 0.86); }
+/* Round medallions, like the Tune and Throw buttons: a gold ring round dark glass. */
+#ui-container .cc .cc-hud-corner .ui-button::before, #ui-container .cc .cc-hud-corner .ui-button::after { clip-path: circle(50%); }
+#ui-container .cc-hud-corner .ui-button .ui-button-icon { width: 20px; height: 20px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 6px rgba(0, 0, 0, 0.7)); }
+@media (hover: hover) { #ui-container .cc-hud-corner .ui-button:hover .ui-button-icon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 8px rgba(255, 160, 60, 0.75)); } }
+/* On touch, a finger-sized target round the same icon (44 px), the look unchanged. */
+@media (pointer: coarse) { #ui-container .cc .cc-hud-corner .ui-button.ui-button { width: 44px; height: 44px; } }
+
+
+@media (max-width: 760px) {
+  .cc-dial { width: 138px; }
+  .cc-dial-text { margin-top: -30px; }
+  .cc-dial-time { font-size: 15px; }
+  .cc-dial-night { font-size: 8px; }
+  .cc-goal { right: max(14px, calc(env(safe-area-inset-right) + 10px)); top: calc(max(4px, env(safe-area-inset-top)) + clamp(150px, 38vw, 190px) - 6px); width: min(190px, 44vw); }
+  .cc-goal-row-text { font-size: 14px; }
+  .cc-goal-rows { gap: 8px; }
+  .cc-goal-kicker { font-size: 10px; letter-spacing: 1.2px; }
+  .cc-goal-text { font-size: 14px; }
+  .cc-counts { margin: 6px 0 0 10px; gap: 2px; }
+  .cc-count { grid-template-columns: 23px auto auto; column-gap: 6px; }
+  .cc-count .cc-art-icon { width: 21px; height: 23px; }
+  .cc-count .cc-art-wick { width: 18px; height: 24px; }
+  .cc-count b { font-size: 19px; }
+  .cc-count small { font-size: 12px; }
+}
+
+/* Phones held sideways: wide enough for the desktop layout, but short, so everything shrinks to keep the view clear. */
+@media (max-height: 520px) {
+  .cc-dial { width: 132px; top: max(6px, env(safe-area-inset-top)); }
+  .cc-dial-text { margin-top: -29px; }
+  .cc-dial-time { font-size: 14px; }
+  .cc-dial-night { font-size: 8px; }
+  /* (Below the map's lower edge, above the music box button.) */
+  .cc-goal { top: calc(max(4px, env(safe-area-inset-top)) + clamp(120px, 26vh, 150px) - 2px); width: min(220px, 28vw); }
+  .cc-goal-text, .cc-goal-row-text { font-size: 13px; }
+  .cc-counts { margin: 4px 0 0 8px; gap: 1px; }
+  .cc-count { grid-template-columns: 21px auto auto; column-gap: 5px; }
+  .cc-count .cc-art-icon { width: 19px; height: 21px; }
+  .cc-count .cc-art-wick { width: 16px; height: 22px; }
+  .cc-count b { font-size: 17px; }
+  .cc-count small { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kt-hour-notice::after { animation: none; }
+  .cc-goal[data-bump='true'], .cc-goal-row[data-bump='true'], .cc-count[data-hurt='true'], .cc-count[data-low='true'] > .cc-art-icon { animation: none; }
+}
+
+/*
+ * The battle bar (Oct 10 2026): the foe's name in gold spaced capitals over a thin ember line of what is left of it (the
+ * Snuffer's straw, parted by a small diamond at each third; how near the Gloam is to fleeing), a short line of what it is
+ * doing, and the Wicks it holds as little candles (a gold line under them fills as the music box makes one struggle free).
+ * No box: lettering and light over the night, like the goal.
+ */
+.cc-foe { position: absolute; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(440px, 52vw); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; text-align: center; }
+.cc-foe[hidden] { display: none; }
+.cc-foe-name { font-size: 13px; font-weight: 700; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--gold-bright); text-shadow: var(--lift), 0 0 14px rgba(255, 140, 50, 0.45); }
+.cc-foe-bar { position: relative; width: 100%; height: 7px; border-radius: 4px; background: rgba(8, 6, 14, 0.72); box-shadow: inset 0 0 0 1px rgba(241, 200, 121, 0.38), 0 2px 10px rgba(0, 0, 0, 0.6); overflow: visible; }
+.cc-foe-fill { position: absolute; inset: 1px; border-radius: 3px; transform-origin: left center; background: linear-gradient(90deg, #7a2a12, #e2702a 55%, #ffc46a); box-shadow: 0 0 10px rgba(255, 130, 40, 0.55); transition: transform 0.25s ease; }
+.cc-foe[data-hot='true'] .cc-foe-fill { animation: cc-foe-hot 0.5s ease-in-out infinite alternate; }
+/* What a blow just burned away lingers as a pale ember and drains after it (the fill moves first). */
+.cc-foe-lag { position: absolute; inset: 1px; border-radius: 3px; transform-origin: left center; background: linear-gradient(90deg, #ffd9a0, #fff1d0); opacity: 0.8; transition: transform 0.7s ease 0.45s; }
+.cc-announce { position: absolute; left: 0; right: 0; top: 60%; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; text-align: center; opacity: 0; }
+.cc-announce[hidden] { display: none; }
+.cc-announce[data-kind] .cc-announce-rule { animation: cc-hour-rule 0.7s 0.15s var(--ease-settle) both; }
+.cc-announce[data-kind='foe'] { animation: cc-announce 4.4s ease forwards; }
+.cc-announce[data-kind='victory'] { top: 40%; padding: 30px 0 26px; background: linear-gradient(90deg, transparent, rgba(6, 4, 10, 0.7) 24%, rgba(6, 4, 10, 0.7) 76%, transparent); animation: cc-announce 4.8s ease forwards; }
+.cc-announce[data-kind='keepsake'] { top: max(7%, calc(env(safe-area-inset-top) + 56px)); gap: 7px; animation: cc-announce 3.6s ease forwards; }
+.cc-announce[data-kind='keepsake'] .cc-announce-title { font-size: clamp(22px, 3.4vw, 34px); letter-spacing: 0.12em; text-indent: 0.12em; }
+.cc-announce-icon {
+  display: grid; place-items: center; width: clamp(90px, 13vw, 128px); height: clamp(90px, 13vw, 128px); transform: rotate(-5deg);
+}
+.cc-announce-icon[hidden] { display: none; }
+.cc-announce-title { font-size: clamp(30px, 5.2vw, 62px); line-height: 1.05; font-weight: 700; letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; color: var(--gold-bright); text-shadow: var(--lift), 0 0 28px rgba(255, 150, 50, 0.55); }
+.cc-announce[data-kind='victory'] .cc-announce-title { color: #fff0cf; text-shadow: var(--lift), 0 0 34px rgba(255, 180, 70, 0.8); }
+.cc-announce-rule { display: block; width: min(440px, 62vw); height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); box-shadow: 0 0 8px rgba(255, 190, 90, 0.6); }
+.cc-announce-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: var(--ink); text-shadow: var(--lift); }
+@keyframes cc-announce {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(10px); }
+  14% { opacity: 1; transform: none; filter: none; }
+  80% { opacity: 1; transform: none; filter: none; }
+  100% { opacity: 0; transform: translateY(-4px); filter: blur(8px); }
+}
+/* Less movement must never shorten the time available to read a reward or boss name. */
+@media (prefers-reduced-motion: reduce) {
+  .cc .cc-announce[data-kind] { animation-name: cc-announce-still; animation-duration: 4.4s !important; }
+  .cc .cc-announce[data-kind='victory'] { animation-duration: 4.8s !important; }
+  .cc .cc-announce[data-kind='keepsake'] { animation-duration: 3.6s !important; }
+}
+@keyframes cc-announce-still { 0%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cc-foe-hot { from { filter: brightness(1); } to { filter: brightness(1.45); } }
+.cc-foe-pips { position: absolute; inset: 0; pointer-events: none; }
+.cc-foe-pips i { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; transform: rotate(45deg); background: #120c18; box-shadow: 0 0 0 1px var(--gold); }
+.cc-foe-status { font-size: 13px; color: var(--ink); text-shadow: var(--lift); min-height: 16px; }
+.cc-foe[data-hot='true'] .cc-foe-status { color: var(--gold-bright); }
+.cc-foe-captives { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.cc-foe-captives[hidden] { display: none; }
+.cc-foe-captives > span { display: flex; gap: 4px; }
+.cc-foe-captives .cc-art-icon { width: 18px; height: 18px; filter: drop-shadow(0 0 5px rgba(255, 170, 70, 0.7)); animation: cc-shiver 0.3s steps(2) infinite; }
+.cc-foe-struggle { display: block; width: 72px; height: 2px; background: var(--gold-bright); box-shadow: 0 0 8px rgba(255, 190, 90, 0.9); transform-origin: left center; transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { .cc-foe-captives .cc-art-icon, .cc-foe[data-hot='true'] .cc-foe-fill { animation: none; } .cc-foe-lag { transition: none; } }
+@media (max-width: 560px) {
+  .cc-foe { width: min(300px, 64vw); top: max(10px, env(safe-area-inset-top)); }
+  .cc-foe-name { font-size: 11px; letter-spacing: 0.3em; }
+  .cc-foe-status { font-size: 12px; }
+  .cc-announce-kicker { font-size: 11px; letter-spacing: 0.3em; text-indent: 0.3em; }
+}
+
+
+/*
+ * Oct 10 2026 UI pass (Ricardo: on a portrait phone the counts ran off the dial's left edge and the goal sat mid-screen
+ * under the hour's title card). The counts start at the dial's left edge and wrap on a phone; held upright,
+ * the goal sits right under the map, and in a boss fight it gives the room to the battle bar.
+ */
+/* The keepsakes count is the quieter: smaller and dimmer than the crew. */
+.cc-count[data-hud-keepsakes] { opacity: 0.78; }
+.cc-count[data-hud-keepsakes] b { font-size: 19px; }
+.cc-count[data-hud-keepsakes] .cc-art-icon { width: 21px; height: 23px; }
+@media (max-width: 760px) {
+  .cc-counts { gap: 0 11px; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .cc-goal { top: calc(max(4px, env(safe-area-inset-top)) + clamp(150px, 38vw, 190px) - 6px); }
+  .cc-foe { top: calc(max(16px, env(safe-area-inset-top)) + clamp(150px, 38vw, 190px) + 4px); width: min(340px, 78vw); }
+  .cc-hud[data-battle='true'] .cc-goal { display: none; }
+}
+
+/*
+ * The prompt (Oct 11 2026): what to press now, in the middle of the view below the Keeper, over a soft pool of shadow
+ * like the subtitles. The keys are big engraved tags (round ones for a pad's buttons and sticks), "Hold" in spaced gold
+ * capitals before a key that must be held, and the words after; a second, quieter line under it. It glides in and its
+ * keys breathe so the eye finds it. Tappable when it does what it says (the hour's end).
+ */
+.cc-prompt { position: absolute; left: 50%; top: 69%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; pointer-events: none; z-index: 2; }
+.cc-prompt[hidden] { display: none; }
+/* While Granny speaks, the prompt stands just above her subtitles (Oct 11 2026: both sat at about 70% of the view and
+   her lines hid "Roll out of its way"). Her caption: two lines over `subtitles.css`'s bottom. */
+@media (min-width: 761px) and (min-height: 521px) { #ui-container:has(.cc-subtitles[data-visible='true'][data-mode='play']) .cc-prompt { top: auto; bottom: calc(max(34px, calc(env(safe-area-inset-bottom) + 22px), 4.5vh) + 134px); } }
+/* With touch on a wider screen or a phone on its side, the prompt keeps to the subtitles' middle, left of the buttons. */
+@media (min-width: 761px), (max-height: 520px) { #ui-container:has(.cc-hud[data-controls='touch']) .cc-prompt { left: calc((100% - var(--cc-touch-room)) / 2); } }
+.cc-prompt::before { content: ''; position: absolute; inset: -30px -80px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(5, 4, 9, 0.74), rgba(5, 4, 9, 0.42) 62%, rgba(5, 4, 9, 0)); }
+.cc-prompt[data-fresh='true'] { animation: cc-prompt-in 0.4s var(--ease-settle); }
+@keyframes cc-prompt-in { from { opacity: 0; transform: translate(-50%, 10px); filter: blur(8px); } to { opacity: 1; transform: translateX(-50%); filter: none; } }
+.cc-prompt[data-tap='true'] { pointer-events: auto; cursor: pointer; }
+/* A blow about to land (`DodgeCoach`): the words warm to ember and the keys throb, so the press reads at a glance. */
+.cc-prompt[data-urgent='true'] .cc-prompt-line { color: #ffd9a8; text-shadow: var(--lift), 0 0 18px rgba(255, 120, 40, 0.75); }
+.cc-prompt[data-urgent='true'] .cc-prompt-key { animation: cc-prompt-throb 0.36s ease-in-out infinite alternate; }
+@keyframes cc-prompt-throb { from { transform: scale(1); } to { transform: scale(1.12); box-shadow: 0 0 22px rgba(255, 140, 50, 0.85); } }
+@media (prefers-reduced-motion: reduce) { .cc-prompt[data-urgent='true'] .cc-prompt-key { animation: none; } }
+.cc-prompt-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 21px; font-weight: 600; color: var(--ink); text-shadow: var(--lift); }
+.cc-prompt-extra { font-size: 14px; font-weight: 500; color: var(--ink-dim, #d8cdb6); gap: 6px; }
+.cc-prompt-extra[hidden] { display: none; }
+.cc-prompt-hold { font-size: 12px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+.cc .cc-prompt .cc-prompt-key { min-width: 36px; height: 34px; padding: 1px 10px 0; font-size: 14px; letter-spacing: 0.08em; border-radius: 7px; color: var(--gold-bright);
+  background: rgba(12, 9, 18, 0.82); border-color: rgba(241, 200, 121, 0.75); box-shadow: 0 0 0 3px rgba(8, 6, 12, 0.35), 0 3px 10px rgba(0, 0, 0, 0.5); animation: cc-prompt-key 1.8s ease-in-out infinite; }
+.cc .cc-prompt .cc-prompt-key[data-kind='pad'], .cc .cc-prompt .cc-prompt-key[data-kind='stick'] { min-width: 36px; padding: 1px 8px 0; border-radius: 18px; }
+.cc .cc-prompt .cc-prompt-key[data-kind='touch'] { border-radius: 18px; text-transform: none; letter-spacing: 0.02em; }
+.cc .cc-prompt-extra .cc-prompt-key { min-width: 26px; height: 24px; padding: 1px 7px 0; font-size: 11px; animation: none; }
+@keyframes cc-prompt-key { 0%, 100% { box-shadow: 0 0 0 3px rgba(8, 6, 12, 0.35), 0 3px 10px rgba(0, 0, 0, 0.5); } 50% { box-shadow: 0 0 0 3px rgba(8, 6, 12, 0.35), 0 0 16px rgba(255, 175, 70, 0.55), 0 3px 10px rgba(0, 0, 0, 0.5); } }
+.cc-prompt[data-tap='true']:hover .cc-prompt-key { border-color: var(--gold-bright); }
+.cc-prompt-arrow { display: inline-block; font-size: 26px; line-height: 1; color: #ffbf70; transition: transform 0.2s ease; }
+@media (max-width: 760px) {
+  /* (Above Granny's subtitles, which sit over the touch buttons on a phone held upright.) */
+  .cc-prompt { top: auto; bottom: max(236px, calc(env(safe-area-inset-bottom) + 224px)); }
+  .cc-prompt-line { font-size: 17px; }
+  .cc-prompt-extra { font-size: 12px; }
+}
+@media (max-height: 520px) { .cc-prompt { top: auto; bottom: max(84px, calc(env(safe-area-inset-bottom) + 80px)); } .cc-prompt-line { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .cc-prompt[data-fresh='true'], .cc .cc-prompt .cc-prompt-key { animation: none; } }
+
+.cc.cc-hud .cc-goal[data-parcel-hover] { opacity: .06 !important; pointer-events: none; }
+
+.cc.cc-hud .cc-squad[data-valley] .hat-row i[data-order="1"]{--face:url('@project/assets/ui/valley/ember.webp');--rim:#fb8356}
+
+.cc.cc-hud .cc-squad[data-valley="1"] .hat-row i[data-order="1"]:before{outline:2px solid #ffedaa;box-shadow:0 0 12px 4px #ffc15c}
+
+.cc.cc-hud .cc-squad[data-valley] .hat-row i[data-order="2"]{--face:url('@project/assets/ui/valley/moss.webp');--rim:#98d981}
+
+.cc.cc-hud .cc-squad[data-valley="2"] .hat-row i[data-order="2"]:before{outline:2px solid #ffedaa;box-shadow:0 0 12px 4px #ffc15c}
+
+.cc.cc-hud .cc-squad[data-valley] .hat-row i[data-order="3"]{--face:url('@project/assets/ui/valley/frost.webp');--rim:#a0deff}
+
+.cc.cc-hud .cc-squad[data-valley="3"] .hat-row i[data-order="3"]:before{outline:2px solid #ffedaa;box-shadow:0 0 12px 4px #ffc15c}
+
+.cc.cc-hud .cc-squad[data-valley] .hat-row i[data-order="4"]{--face:url('@project/assets/ui/valley/spark.webp');--rim:#ffce56}
+
+.cc.cc-hud .cc-squad[data-valley="4"] .hat-row i[data-order="4"]:before{outline:2px solid #ffedaa;box-shadow:0 0 12px 4px #ffc15c}
+
+.cc-hud .cc-prompt[data-guide=kid]:after{background-image:url('@project/assets/ui/valley/kid.webp')}
+
+.cc-hud .cc-prompt[data-guide=chief]:after{background-image:url('@project/assets/ui/valley/chief.webp')}
+
+.cc-hud .cc-prompt[data-guide=sage]:after{background-image:url('@project/assets/ui/valley/sage.webp')}
+
+.cc-hud .cc-prompt[data-guide=maker]:after{background-image:url('@project/assets/ui/valley/maker.webp')}
+
+.cc-hud .cc-prompt[data-guide=scout]:after{background-image:url('@project/assets/ui/valley/scout.webp')}
+
+.cc-hud .cc-prompt[data-guide=diver]:after{background-image:url('@project/assets/ui/valley/diver.webp')}
+
+.cc-hud .cc-prompt[data-guide=grower]:after{background-image:url('@project/assets/ui/valley/grower.webp')}
+
+.cc-hud .cc-prompt[data-guide=lofi]:after{background-image:url('@project/assets/ui/valley/lofi.webp')}
+
+
+.cc.cc-hud .cc-squad[data-valley] .hat-row i:before{background:var(--face) center 8%/185% auto!important;border-radius:50%;box-shadow:0 0 0 2px var(--rim);height:clamp(27px,4vmin,43px);width:clamp(27px,4vmin,43px)}
+.cc.cc-hud .cc-prompt[data-guide]{left:50%;top:auto;bottom:6%;max-width:min(50vw,600px);border:0;background:none;border-image:url('@project/assets/ui/candle/branding/cloth.png') 29% fill / 32px / 6px round;padding:10px 22px 10px 66px;gap:3px;box-sizing:border-box}
+.cc.cc-hud .cc-prompt[data-guide]:after{content:'';position:absolute;top:50%;transform:translateY(-50%);left:8px;width:42px;height:42px;border-radius:50%;background-size:185%;background-position:center 8%;border:2px solid #f2d69a}
+.cc.cc-hud .cc-prompt[data-guide] .cc-prompt-line{padding:0;background:none;box-shadow:none;border:0;white-space:normal;font-size:clamp(13px,1.9vmin,19px);color:#352d4e;text-shadow:none;line-height:1.23}
+.cc.cc-hud .cc-prompt[data-guide] .cc-prompt-extra{font-size:12px;color:#952f29;order:-1}
+@media(max-width:640px),(max-height:480px){.cc.cc-hud .cc-prompt[data-guide]{bottom:24%;max-width:80vw;padding:9px 14px 9px 52px}.cc.cc-hud .cc-prompt[data-guide]:after{width:32px;height:32px}}
+
+
+.cc.cc-hud .cc-prompt[data-guide]:before{display:none}
+.cc.cc-hud .cc-prompt[data-guide]:after{border-color:#a85535;outline:1px dashed #ae714d;outline-offset:2px}
+
+.cc.cc-hud .cc-squad .vf-energy:not([hidden]){display:flex;align-items:center;gap:3px;pointer-events:auto;margin:5px 0}
+.cc.cc-hud .cc-squad .vf-energy[hidden]{display:none}
+.cc.cc-hud .vf-energy button{
+ position:relative;width:clamp(136px,17vw,190px);min-height:36px;padding:3px 12px 10px;
+ font:inherit;font-size:clamp(12px,1.5vw,16px);color:#fff5d6;white-space:nowrap;
+ background:#19273eee;border:1px solid #e4be84;border-radius:22px;
+ outline:1px dashed #f8d8a456;outline-offset:-4px;cursor:pointer;touch-action:manipulation
+}
+.cc.cc-hud .vf-energy button:before{
+ content:'';position:absolute;inset:auto 13px 6px;height:4px;border-radius:4px;
+ background:linear-gradient(90deg,#5abecf,#cdfaff) left/var(--pct,0%) 100% no-repeat,#ffffff20
+}
+.cc.cc-hud .vf-energy button.ready{background:#a52d39;border-color:#ffe4a5;box-shadow:0 0 12px #ffd979a8}
+.cc.cc-hud .vf-energy button.active{background:#145674;box-shadow:0 0 10px #88efff75}
+.cc.cc-hud .vf-energy button:focus-visible{outline:2px solid white}
+@media(pointer:coarse){.cc.cc-hud .vf-energy button{min-height:44px}}
+
+.cc.cc-hud .cc-prompt[data-guide][data-playing-kalimba]{bottom:5%;max-width:min(54vw,560px)}

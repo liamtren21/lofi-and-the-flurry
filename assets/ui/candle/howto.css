@@ -1,0 +1,79 @@
+/* Use the same stitched fabric, embroidered badges and ribbon atlas as the title and pause menus. */
+.cc.cc-howto{position:absolute;inset:0;z-index:11;pointer-events:auto;display:grid;place-items:center}
+.cc-howto .vf-book{position:relative;color:#fff1d2;width:min(910px,94%);box-sizing:border-box;max-height:92%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:clamp(26px,5vmin,44px) clamp(30px,6vmin,55px);font-size:clamp(15px,2vmin,20px);line-height:1.28;border-image:url('@project/assets/ui/candle/branding/panel.png') 29% fill / clamp(50px,11vh,110px) round;filter:drop-shadow(0 10px 16px #0e0a2480)}
+.vf-book [hidden]{display:none!important}
+.vf-book header,.vf-book footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:4px}
+.vf-book header{margin-bottom:12px}
+.vf-book strong{display:block;font-size:clamp(22px,4.5vmin,44px);font-weight:800;text-transform:uppercase;letter-spacing:.05em;text-shadow:0 3px #8d352c,0 5px 4px #100c24}
+.vf-book .cc-kicker{font-size:.72em}
+.vf-book .cc-flourish{width:100%}
+.vf-book button{font:inherit;font-weight:800;color:#fff4d9;text-shadow:0 2px 2px #461c2b;cursor:pointer;touch-action:manipulation;background:none;border:0;padding:0;line-height:1.12;min-height:38px}
+.vf-book :is([data-prev],[data-next],[data-exit]){background:var(--ribbons) center 11.9%/100% 401% no-repeat;width:clamp(105px,18vw,175px);text-transform:uppercase;justify-self:end;min-height:0;height:clamp(34px,4.9vw,48px);font-size:.98em;filter:drop-shadow(0 3px 2px #120e2260)}
+.vf-book [data-prev]{justify-self:start}
+.vf-book [data-keys],.vf-book [data-read]{display:flex;align-items:center;gap:.4em;justify-self:start}
+.vf-book :is([data-keys],[data-read]):before{content:'';flex:none;width:2.1em;height:2.1em;background:var(--badges) 33.333% 0/400% 400% no-repeat}
+.vf-book [data-read]:before{background-position:33.333% 33.333%}
+.vf-book button:is(:focus-visible,:hover,[aria-pressed=true]){color:#ffe196;filter:brightness(1.13) drop-shadow(0 0 5px #ffcc6470)}
+.vf-book button:focus-visible{outline:2px dashed #ffe1a3;outline-offset:2px}
+.vf-book button:disabled{visibility:hidden}
+.vf-book article{display:grid;grid-template-columns:48% 1fr;align-items:stretch;gap:1.5em;color:#352d4e;text-shadow:none;padding:1em 1.6em;border-image:url('@project/assets/ui/candle/branding/cloth.png') 29% fill / clamp(38px,7vmin,74px) round}
+.vf-book figure{margin:.6em 0 .45em;position:relative;background:center/cover;min-height:clamp(140px,31vh,282px);border-radius:13px;outline:2px dashed #bf9363;outline-offset:4px;box-shadow:0 2px 4px #573b2366}
+.vf-copy{align-self:center;padding:.55em 0}
+.vf-book small{color:#9f4939;font-size:.75em;letter-spacing:.18em;font-weight:800}
+.vf-book h2{font:inherit;font-weight:800;font-size:1.52em;color:#942e29;margin:.12em 0 .35em}
+.vf-book ol{padding:0;margin:0;list-style:none}
+.vf-book li+li{margin-top:.48em;padding-top:.5em;border-top:1px dashed #ab7859a3}
+.vf-team{margin:1em 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.vf-team button{display:flex;align-items:center;justify-content:center;gap:.62em;font-size:.95em}
+.vf-team button:before{content:'';flex:none;width:clamp(36px,7vmin,60px);aspect-ratio:1;border-radius:50%;background:var(--face) center 8%/185% auto;box-shadow:0 0 0 2px var(--rim);outline:1px dashed #ffe9bd;outline-offset:4px}
+.vf-book footer{padding-inline:3%;color:#ffd480;letter-spacing:.09em}
+.vf-book footer button{letter-spacing:.02em}
+.vf-controls .cc-controls{max-height:52vh;overflow:auto;width:auto;display:block;margin:0;padding:0 6px}
+.vf-controls li{list-style:none;display:flex;justify-content:space-between;gap:1em;margin-top:.5em}
+@media(max-width:620px){
+ .cc-howto .vf-book{padding:34px 24px 42px;border-image-width:42px}
+ .vf-book footer{padding:0}
+ .vf-book article{grid-template-columns:auto;padding:1em 1.4em;gap:.25em}
+ .vf-book figure{min-height:100px;height:18vh}
+ .vf-book header{grid-template-columns:1fr 1fr;gap:0;margin-bottom:5px}
+ .vf-book header>div{grid-row:1;grid-column:1/-1}
+ .vf-book .cc-flourish{width:52%}
+ .vf-team{grid-template-columns:1fr 1fr;gap:14px 4px}.vf-team button{font-size:.9em}
+ .vf-book footer span{font-size:clamp(8px,2.5vw,10px);letter-spacing:0}
+ .vf-book :is([data-prev],[data-next],[data-exit]){width:clamp(72px,23vw,115px);height:29px;font-size:.8em}
+}
+@media(max-height:485px) and (min-width:621px){
+ .cc-howto .vf-book{padding:20px 32px 23px}
+ .vf-book .cc-kicker,.vf-book .cc-flourish{display:none}
+ .vf-book header{margin-bottom:3px}.vf-book figure{min-height:85px}
+ .vf-book article{padding:.65em 1.6em}.vf-book .vf-copy{padding:.25em 0}
+ .vf-book h2{font-size:1.2em;margin:0}.vf-team{margin:.65em 0}.vf-team button{font-size:.83em}
+}
+.vf-book figure[data-photo=falls]{background-image:url('@project/assets/ui/valley/falls.jpg')}
+
+.vf-book figure[data-photo=spring]{background-image:url('@project/assets/ui/valley/spring.jpg')}
+
+.vf-book figure[data-photo=filter]{background-image:url('@project/assets/ui/valley/filter.jpg')}
+
+.vf-book figure[data-photo=well]{background-image:url('@project/assets/ui/valley/well.jpg')}
+
+.vf-book figure[data-photo=orchard]{background-image:url('@project/assets/ui/valley/orchard.jpg')}
+
+.vf-book figure[data-photo=ferry]{background-image:url('@project/assets/ui/valley/ferry.jpg')}
+
+.vf-book figure[data-photo=dam]{background-image:url('@project/assets/ui/valley/dam.jpg')}
+
+.vf-book figure[data-photo=school]{background-image:url('@project/assets/ui/valley/school.jpg')}
+
+.vf-team [data-face=ember]{--face:url('@project/assets/ui/valley/ember.webp');--rim:#fb8356}
+
+.vf-team [data-face=moss]{--face:url('@project/assets/ui/valley/moss.webp');--rim:#98d981}
+
+.vf-team [data-face=frost]{--face:url('@project/assets/ui/valley/frost.webp');--rim:#a0deff}
+
+.vf-team [data-face=spark]{--face:url('@project/assets/ui/valley/spark.webp');--rim:#ffce56}
+
+.vf-book figure[data-photo=ember]{background:#fee1cd url('@project/assets/ui/valley/ember.webp') center/contain no-repeat}
+.vf-book figure[data-photo=moss]{background:#fee1cd url('@project/assets/ui/valley/moss.webp') center/contain no-repeat}
+.vf-book figure[data-photo=frost]{background:#fee1cd url('@project/assets/ui/valley/frost.webp') center/contain no-repeat}
+.vf-book figure[data-photo=spark]{background:#fee1cd url('@project/assets/ui/valley/spark.webp') center/contain no-repeat}

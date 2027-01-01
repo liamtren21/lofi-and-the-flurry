@@ -1,0 +1,81 @@
+<div class="cc cc-hud" data-hud data-motion-part="0 -6px">
+  <div class="cc-squad" data-squad hidden><strong data-order="tune"></strong><span data-order="rush"></span><span data-order="0"></span><em></em><div class="hat-row"><i data-order="1"></i><i data-order="2"></i><i data-order="3"></i><i data-order="4"></i></div><div class="crew-actions"><b data-order="home">Home</b><b data-order="knot">Knot</b></div><div class="gift-status" aria-live="polite"></div><div class="music-key"><small></small><kbd>Space</kbd></div></div>
+  <div class="cc-dial" data-hud-clock>
+    <svg class="cc-dial-face" viewBox="0 0 200 118" aria-hidden="true">
+      <defs>
+        <linearGradient id="ccDialSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1c2650" />
+          <stop offset="0.62" stop-color="#120f29" />
+          <stop offset="1" stop-color="#0a0713" />
+        </linearGradient>
+        <linearGradient id="ccDialGold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#a87a40" />
+          <stop offset="0.5" stop-color="#ffe2a6" />
+          <stop offset="1" stop-color="#a87a40" />
+        </linearGradient>
+      </defs>
+      <path class="cc-dial-plate" d="M8 112 A92 92 0 0 1 192 112 Z" fill="url(#ccDialSky)" />
+      <path class="cc-dial-rim" d="M8 112 A92 92 0 0 1 192 112" stroke="url(#ccDialGold)" />
+      <path class="cc-dial-inner" d="M15 112 A85 85 0 0 1 185 112" />
+      <circle cx="58" cy="66" r="1" class="cc-dial-star" /><circle cx="78" cy="47" r="1.4" class="cc-dial-star" />
+      <circle cx="121" cy="43" r="0.9" class="cc-dial-star" /><circle cx="143" cy="60" r="1.3" class="cc-dial-star" />
+      <circle cx="101" cy="37" r="0.8" class="cc-dial-star" /><circle cx="66" cy="86" r="0.7" class="cc-dial-star" />
+      <path class="cc-dial-track" d="M28 112 A72 72 0 0 1 172 112" />
+      <path class="cc-dial-done" data-hud-done d="M28 112 A72 72 0 0 1 28 112" />
+      <path class="cc-dial-late" d="M162.35 76 A72 72 0 0 1 172 112" />
+      <g class="cc-dial-ticks">
+        <line x1="31.6" y1="72.5" x2="27.3" y2="70.0" />
+        <line x1="60.5" y1="43.6" x2="58.0" y2="39.3" />
+        <line x1="100.0" y1="35.0" x2="100.0" y2="26.0" class="major" />
+        <line x1="139.5" y1="43.6" x2="142.0" y2="39.3" />
+        <line x1="168.4" y1="72.5" x2="172.7" y2="70.0" />
+      </g>
+      <g class="cc-dial-bell" transform="translate(181 97)">
+        <g class="cc-dial-bell-swing">
+          <path d="M-1.2 -7.4 A1.6 1.6 0 1 1 1.2 -7.4" class="cc-dial-bell-loop" />
+          <path d="M0 -6.4 C-3.2 -6.4 -4.3 -3.2 -4.3 0.2 L-5.6 2.8 L5.6 2.8 L4.3 0.2 C4.3 -3.2 3.2 -6.4 0 -6.4 Z" />
+          <circle cy="4.4" r="1.4" />
+        </g>
+      </g>
+      <g class="cc-dial-moon" data-hud-moon transform="translate(28 112)">
+        <circle r="12" class="cc-dial-moon-glow" />
+        <path d="M2.5 -9.5 A9.8 9.8 0 1 0 2.5 9.5 A7.6 7.6 0 1 1 2.5 -9.5 Z" />
+      </g>
+    </svg>
+    <div class="cc-dial-text">
+      <span class="cc-dial-night" data-hud-night>HOUR 1</span>
+      <span class="cc-dial-time" data-hud-time>9:00 PM</span>
+    </div>
+    <div class="cc-counts">
+      <span class="cc-count" data-hud-crew><span class="cc-art-icon cc-art-wick" aria-hidden="true"></span><b data-hud-count>0</b><small data-hud-sub></small><span class="cc-loss" data-hud-loss aria-hidden="true"></span></span>
+      <span class="cc-count" data-hud-keepsakes title="Valley keepsakes found"><span class="cc-art-icon cc-art-locket" aria-hidden="true"></span><b data-hud-keepsake-count>0</b><small data-hud-keepsake-total></small></span>
+    </div>
+  </div>
+
+  <div class="cc-goal kt-hour-notice" data-hud-mission>
+    <span class="kt-hour-spark" aria-hidden="true">✦</span>
+    <span class="cc-goal-kicker" data-hud-mission-title>Tonight's thread</span>
+    <p class="cc-goal-text" data-hud-mission-text></p>
+    <div class="cc-goal-progress" data-hud-goal-progress hidden><i data-hud-goal-bar></i><b data-hud-goal-count></b></div>
+    <ol class="cc-goal-rows" data-hud-goal-rows hidden></ol>
+  </div>
+  <div class="cc-prompt" data-hud-prompt hidden role="status" aria-live="polite">
+    <div class="cc-prompt-line" data-hud-prompt-main></div>
+    <div class="cc-prompt-line cc-prompt-extra" data-hud-prompt-extra hidden></div>
+  </div>
+  <div class="cc-foe" data-hud-foe hidden>
+    <span class="cc-foe-name" data-hud-foe-name></span>
+    <div class="cc-foe-bar"><i class="cc-foe-lag" data-hud-foe-lag></i><i class="cc-foe-fill" data-hud-foe-fill></i><span class="cc-foe-pips" data-hud-foe-pips></span></div>
+    <span class="cc-foe-status" data-hud-foe-status></span>
+    <span class="cc-foe-captives" data-hud-foe-captives hidden><span data-hud-foe-wicks></span><i class="cc-foe-struggle" data-hud-foe-struggle></i></span>
+  </div>
+  <div class="cc-announce" data-hud-announce hidden>
+    <span class="cc-announce-icon" data-hud-announce-icon hidden></span>
+    <span class="cc-announce-title" data-hud-announce-title></span>
+    <i class="cc-announce-rule"></i>
+    <span class="cc-announce-kicker" data-hud-announce-kicker></span>
+  </div>
+  <div class="cc-hud-corner" data-hud-corner></div>
+
+  <div data-hud-navigation></div>
+</div>

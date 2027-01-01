@@ -1,0 +1,65 @@
+/*
+ * The pause: the night stilled under a veil, nothing boxed. It opens on its core alone (Oct 15 2026, Ricardo: it showed
+ * "a lot of data and stats and how-to's. The core message is lost"): PAUSED, the way back in and the way out, and under
+ * them three medallions for the rest, each its own page fading in through a blur (`ScreenStages`): the controls
+ * (`.cc-controls` in theme.css), the settings (Granny's narration, the sound) and the keepsake book. Back (Escape, a pad's B) returns to the core.
+ */
+.cc-pause { position: absolute; inset: 0; z-index: 10; pointer-events: auto; }
+/* (The veil fades itself in: an opacity animation on the screen would make the screen the blur's backdrop, not the night.) */
+/* (Scrolls on a short screen; `margin: auto` centres it when there is room, without cutting off its top when not.) */
+.cc-pause-body {
+  position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; display: flex;
+  padding: max(24px, calc(env(safe-area-inset-top) + 12px)) max(20px, env(safe-area-inset-right)) max(24px, calc(env(safe-area-inset-bottom) + 12px)) max(20px, env(safe-area-inset-left));
+}
+.cc-pause-inner { margin: auto; width: min(660px, 100%); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+
+/* The core: the word, the way back in (the plaque) and out (a tag), then the quieter medallions a little apart. */
+.cc-pause-title { font-size: clamp(54px, 9vw, 86px); font-weight: 700; line-height: 1; letter-spacing: 0.16em; text-indent: 0.16em; }
+.cc-pause-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
+.cc-pause-tiles { margin-top: 24px; }
+
+/* A page behind a medallion: a smaller heading, its contents, and BACK under them. */
+.cc-pause-heading {
+  font-size: clamp(30px, 5.2vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: 0.06em; color: var(--gold-bright);
+  text-shadow: 0 0 14px rgba(255, 160, 60, 0.4), 0 2px 3px rgba(20, 8, 2, 0.85);
+}
+.cc-pause-back { margin-top: 10px; }
+
+/* A setting: its name in spaced capitals over its choice of tags. */
+.cc-pause-setting { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px; }
+.cc-pause-setting > span { font-size: 12px; font-weight: 700; letter-spacing: 0.3em; text-indent: 0.3em; text-transform: uppercase; color: var(--ink-faint); text-shadow: var(--lift); }
+/* The choice of two tags: the chosen one lit (ember glass, gold words), the other dark and dim. */
+#ui-container .cc-pause-choice .ui-button { color: var(--ink-dim); }
+#ui-container .cc-pause-choice > [data-selected='true'] .ui-button {
+  --edge: linear-gradient(90deg, rgba(255, 214, 140, 0.85), #fff0c8 50%, rgba(255, 214, 140, 0.85));
+  --glass: radial-gradient(ellipse 75% 130% at 50% 40%, rgba(196, 98, 32, 0.9), rgba(80, 32, 16, 0.94) 75%);
+  color: var(--gold-bright); text-shadow: 0 1px 2px rgba(4, 3, 8, 0.92), 0 0 12px rgba(255, 160, 60, 0.6);
+}
+
+/* Narrow screens: a little tighter. */
+@media (max-width: 560px) {
+  .cc-pause-inner { gap: 13px; }
+  .cc-pause-tiles { gap: 8px 10px; }
+}
+/* Laptop heights (720p): the ten controls a pad lists and BACK fit without scrolling. */
+@media (max-height: 820px) and (min-height: 521px) {
+  .cc-pause[data-view='controls'] .cc-pause-inner { gap: 10px; }
+  .cc-pause .cc-controls { gap: 3px; padding: 0; }
+}
+/* Phones held sideways: tighter, so every page's way back stays on screen. */
+@media (max-height: 520px) {
+  .cc-pause-inner { gap: 8px; }
+  .cc-pause-title { font-size: 44px; }
+  .cc-pause-heading { font-size: 26px; }
+  .cc-pause-actions { flex-direction: row; gap: 10px; margin-top: 4px; }
+  #ui-container .cc.cc-pause .ui-button.variant-primary.size-large { --tip: 14px; font-size: 17px; padding: 12px 44px 11px; }
+  .cc-pause-tiles { margin-top: 8px; }
+  .cc-pause .cc-controls { gap: 3px; padding: 0; }
+  .cc-pause .cc-controls li { font-size: 12px; min-height: 20px; }
+  .cc-pause kbd { height: 18px; min-width: 18px; font-size: 9.5px; }
+  .cc-pause-back { margin-top: 2px; }
+}
+/* Large / desktop viewports: room for the controls' two columns (`.cc-controls` in theme.css). */
+@media (min-width: 960px) and (min-height: 600px) {
+  .cc-pause[data-view='controls'] .cc-pause-inner { width: min(1080px, 100%); gap: 18px; }
+}

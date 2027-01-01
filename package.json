@@ -1,0 +1,40 @@
+{
+  "name": "lofi-and-the-flurry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@gnsx/genesys.js": "21.0.1",
+    "three": "npm:@gnsx/three@0.187.17"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "0.5.8",
+    "@types/node": "25.9.3",
+    "@types/qunit": "2.19.14",
+    "@types/three": "npm:@gnsx/three-types@0.187.3",
+    "@typescript-eslint/eslint-plugin": "8.71.2",
+    "@typescript-eslint/parser": "8.71.2",
+    "@typescript-eslint/utils": "8.71.2",
+    "adm-zip": "0.5.17",
+    "ajv": "8.20.0",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.4",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-unused-imports": "4.4.1",
+    "qunit": "2.26.0",
+    "tsx": "4.23.15",
+    "turbo": "2.11.9",
+    "typescript": "6.0.3",
+    "vite": "8.3.4",
+    "vite-plugin-mkcert": "2.1.0",
+    "vite-plugin-node-polyfills": "0.28.0",
+    "sharp": "0.35.6",
+    "@gltf-transform/core": "4.5.1"
+  },
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "start": "node scripts/kottar-server.mjs",
+    "build": "node build-lofi.cjs",
+    "test": "node verify-space-track.cjs && node --import tsx verify-keys.mjs && node verify-valley-sound.cjs"
+  }
+}

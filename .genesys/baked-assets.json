@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "mappings": {
+    "@project/assets/audio/music/autumnal-ember.m4a": "@project/assets/audio/music/autumnal-ember.mp3",
+    "@project/assets/audio/music/forest-at-dusk.m4a": "@project/assets/audio/music/forest-at-dusk.mp3",
+    "@project/assets/audio/music/music-box.m4a": "@project/assets/audio/music/music-box.mp3",
+    "@project/assets/audio/music/moonlit-stalk.m4a": "@project/assets/audio/music/moonlit-stalk.mp3",
+    "@project/assets/audio/music/forest-watch.m4a": "@project/assets/audio/music/forest-watch.mp3"
+  }
+}

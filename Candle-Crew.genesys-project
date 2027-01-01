@@ -1,0 +1,27 @@
+{
+  "defaultScene": "@project/assets/scenes/candle-crew.genesys-scene",
+  "engineVersion": "21.0.1",
+  "drawingPipeline": "standard",
+  "sceneRegistry": false,
+  "assetCompiler": {
+    "enabled": true,
+    "compileOnPlay": false,
+    "textureCompression": {
+      "enabled": true,
+      "exclude": [
+        "assets/ui/"
+      ]
+    },
+    "meshCompression": {
+      "enabled": true,
+      "exclude": [
+        "assets/models/"
+      ]
+    },
+    "audioCompression": {
+      "enabled": true
+    }
+  },
+  "gameId": "37332195-3c27-4dfd-a028-a86e4462a6a2",
+  "defaultServerScene": "@project/assets/scenes/candle-crew.genesys-scene"
+}

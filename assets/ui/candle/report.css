@@ -1,0 +1,204 @@
+/*
+ * The end of an hour, on the veil, nothing boxed. It opens on its core (Oct 15 2026, Ricardo: "the core message is
+ * lost"; the core stage below): a lost hour's verdict, or a finished hour's headline and line, the crew it leaves in
+ * large figures and where the night landed on the boards; the plaque, a tag, and medallions for the rest. Behind
+ * DETAILS the ledger: what came home and what was lost on dotted leaders, the crew set apart under a gold hairline;
+ * behind CREDITS (at dawn) the names.
+ */
+.cc-report { position: absolute; inset: 0; pointer-events: auto; }
+/* (The veil fades itself in: an opacity animation on the screen would make the screen the blur's backdrop, not the night.) */
+.cc-report-body {
+  position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; display: flex;
+  padding: max(24px, calc(env(safe-area-inset-top) + 12px)) max(20px, env(safe-area-inset-right)) max(24px, calc(env(safe-area-inset-bottom) + 12px)) max(20px, env(safe-area-inset-left));
+}
+.cc-report-inner { margin: auto; width: min(470px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.cc-report-title { font-size: clamp(32px, 6.4vw, 46px); font-weight: 700; line-height: 1.05; letter-spacing: 0.03em; }
+.cc-report[data-tone='danger'] .cc-report-title { color: #ffad8a; text-shadow: 0 0 18px rgba(255, 70, 30, 0.55), 0 0 40px rgba(255, 40, 20, 0.3), 0 2px 3px rgba(20, 4, 2, 0.85); }
+.cc-report-line { font-size: 16px; line-height: 1.45; color: var(--ink-dim); max-width: 380px; text-shadow: var(--lift); }
+
+/* The ledger: each line's picture, its label, a dotted leader, and its number. */
+.cc-report-stats { list-style: none; padding: 2px 0 0; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.cc-report-stats li { display: grid; grid-template-columns: 24px auto minmax(16px, 1fr) auto; align-items: center; gap: 10px; font-size: 17px; text-shadow: var(--lift); }
+.cc-report-stats li::before { content: ''; grid-column: 3; grid-row: 1; align-self: end; margin-bottom: 0.42em; border-bottom: 2px dotted rgba(241, 200, 121, 0.28); }
+.cc-report-icon { grid-column: 1; grid-row: 1; justify-self: center; width: 21px; height: 21px; color: var(--gold); opacity: 0.9; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)); }
+.cc-report-icon svg { display: block; width: 100%; height: 100%; }
+.cc-report-icon.cc-art-icon { width: 22px; height: 24px; opacity: 1; }
+.cc-report-icon.cc-art-wick { width: 19px; height: 25px; filter: drop-shadow(0 0 5px rgba(255, 160, 60, 0.5)); }
+.cc-report-label { grid-column: 2; grid-row: 1; text-align: left; color: var(--ink-dim); }
+.cc-report-value { grid-column: 4; grid-row: 1; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.cc-report-stats li[data-tone='gain'] .cc-report-value { color: var(--gold-bright); text-shadow: 0 1px 2px rgba(20, 8, 2, 0.9), 0 0 12px rgba(255, 160, 60, 0.45); }
+.cc-report-stats li[data-tone='loss'] .cc-report-value { color: var(--danger); }
+.cc-report-stats li[data-tone='loss'] .cc-report-icon { color: #e58f76; }
+/* The crew for the next hour: under a gold hairline, its number large. */
+.cc-report-stats li[data-tone='total'] { position: relative; margin-top: 8px; padding-top: 16px; }
+.cc-report-stats li[data-tone='total']::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(241, 200, 121, 0), var(--gold-line) 20%, var(--gold-line) 80%, rgba(241, 200, 121, 0));
+}
+.cc-report-stats li[data-tone='total']::before { border-bottom-color: rgba(241, 200, 121, 0.45); margin-bottom: 0.7em; }
+.cc-report-stats li[data-tone='total'] .cc-report-label { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.cc-report-stats li[data-tone='total'] .cc-report-icon.cc-art-wick { width: 24px; height: 31px; }
+.cc-report-stats li[data-tone='total'] .cc-report-value { font-size: 36px; line-height: 1; color: var(--gold-bright); text-shadow: 0 1px 2px rgba(20, 8, 2, 0.9), 0 0 18px rgba(255, 160, 60, 0.7); }
+.cc-report-place { min-height: 1.2em; margin: 2px 0 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.18em; color: var(--gold); text-shadow: var(--lift); }
+.cc-report-place[data-best='true'] { color: var(--gold-bright); animation: cc-pulse 0.6s ease 2; }
+.cc-report-actions { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 2px; }
+.cc-report-notice { min-height: 1.2em; font-size: 14px; color: var(--ink-dim); text-shadow: var(--lift); }
+.cc-report-share-card { display: none; width: min(100%, 300px); border-radius: 10px; box-shadow: 0 0 0 1px var(--gold-line), 0 0 34px rgba(255, 150, 60, 0.3); -webkit-touch-callout: default; user-select: auto; }
+.cc-report[data-card='true'] .cc-report-share-card { display: block; }
+.cc-report[data-card='true'] .cc-report-stats { display: none; }
+
+/*
+ * A lost hour's verdict (Oct 15 2026, Ricardo: on the game over "the core message is lost… GAME OVER should be the core
+ * message, and the stats… optional/secondary… core primary actions should be TRY AGAIN or QUIT"): one big word, why in
+ * a line, the plaque and a tag, and the ledger behind a DETAILS medallion. Out of the black each comes up after the one
+ * before (`data-stage-slow` in report.html), the word drawing its letters in from wide apart as its glow cools.
+ */
+.cc-report-verdict {
+  font-size: clamp(44px, 11vw, 112px); font-weight: 700; line-height: 0.95; letter-spacing: 0.12em; text-indent: 0.12em;
+  color: var(--gold-bright); text-shadow: 0 0 18px rgba(255, 160, 60, 0.5), 0 0 46px rgba(255, 110, 30, 0.28), 0 2px 3px rgba(20, 8, 2, 0.85);
+}
+.cc-report[data-tone='danger'] .cc-report-verdict {
+  color: #ffb294; text-shadow: 0 0 20px rgba(255, 70, 30, 0.55), 0 0 56px rgba(255, 40, 20, 0.32), 0 2px 3px rgba(20, 4, 2, 0.85);
+}
+.cc-report[data-fell='true'] .cc-report-verdict { animation: cc-verdict-gather 1.9s cubic-bezier(.16, 1, .3, 1) 0.48s both; }
+.cc-report[data-fell='true'][data-tone='danger'] .cc-report-verdict { animation: cc-verdict-gather 1.9s cubic-bezier(.16, 1, .3, 1) 0.48s both, cc-verdict-cool 3.6s ease-out 0.48s both; }
+@keyframes cc-verdict-gather { from { letter-spacing: 0.36em; text-indent: 0.36em; } to { letter-spacing: 0.12em; text-indent: 0.12em; } }
+@keyframes cc-verdict-cool {
+  from { color: #fff0dc; text-shadow: 0 0 26px rgba(255, 140, 60, 0.9), 0 0 80px rgba(255, 70, 20, 0.55), 0 2px 3px rgba(20, 4, 2, 0.85); }
+}
+.cc-report-why { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; color: var(--ink-dim); max-width: 440px; text-shadow: var(--lift); }
+.cc-report-core-kicker:empty { display: none; }
+/* A finished hour's headline: the verdict's place, in the warm glow, in words rather than one big word. */
+.cc-report[data-core='summary'] .cc-report-verdict { font-size: clamp(36px, 6.4vw, 64px); line-height: 1.05; letter-spacing: 0.03em; text-indent: 0; }
+.cc-report[data-core='summary'] .cc-report-why { max-width: 520px; }
+/* The crew it leaves: a Wick and its number, large, over what it is in spaced capitals and how it changed. */
+.cc-report-hero { display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
+.cc-report-hero[hidden] { display: none; }
+.cc-report-hero-count { display: flex; align-items: center; gap: 10px; }
+.cc-report-hero-count > .cc-art-wick { width: 40px; height: 52px; filter: drop-shadow(0 0 10px rgba(255, 160, 60, 0.6)); }
+.cc-report-hero-value {
+  font-size: clamp(58px, 8vw, 86px); font-weight: 700; line-height: 0.9; font-variant-numeric: tabular-nums; color: var(--gold-bright);
+  text-shadow: 0 1px 2px rgba(20, 8, 2, 0.9), 0 0 22px rgba(255, 160, 60, 0.7), 0 0 50px rgba(255, 110, 30, 0.3);
+}
+.cc-report-hero-label { margin-top: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.26em; text-indent: 0.26em; text-transform: uppercase; color: var(--gold); text-shadow: var(--lift); }
+.cc-report-hero-label b { margin-left: 0.9em; font-weight: 700; color: var(--ink-dim); }
+.cc-report-hero-label b:empty { display: none; }
+.cc-report-core .cc-report-place { margin: 0; }
+.cc-report[data-core='verdict'] .cc-report-place { display: none; }
+/* (The core said the line already.) */
+.cc-report[data-core='summary'] .cc-report-ledger > .cc-report-line { display: none; }
+.cc-report-choice { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
+.cc-report-more { margin-top: 14px; }
+
+/*
+ * Every flame out (Oct 14 2026, Ricardo: "a proper game over screen"): it comes up out of the black the dark fell into
+ * (`Director.beginFall`), the veil all but black with a breath of ember in the middle; over the verdict a snuffed Wick
+ * drawn in the report's thin lines, eyes shut, its last ember dying on the wick and its smoke curling up. No boards
+ * (nothing is posted for a lost hour).
+ */
+.cc-report-fallen { display: none; width: 110px; height: 170px; margin-bottom: 4px; color: rgba(247, 236, 214, 0.6); filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.9)); }
+.cc-report[data-gameover='true'] .cc-report-fallen { display: block; }
+.cc-report-fallen svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.cc-report-fallen .cc-ember { fill: #ff8a3a; stroke: none; filter: drop-shadow(0 0 4px rgba(255, 106, 26, 0.95)); animation: cc-ember-dies 2.8s ease-out 0.5s both; }
+.cc-report-fallen .cc-smoke { stroke: rgba(214, 208, 200, 0.55); stroke-width: 1.5; stroke-dasharray: 60; stroke-dashoffset: 60; opacity: 0; animation: cc-smoke-rises 4.6s ease-in-out 1.4s infinite; }
+.cc-report-fallen .cc-smoke-late { animation-delay: 3.7s; }
+@keyframes cc-ember-dies { 0% { opacity: 1; } 55% { opacity: 0.55; } 100% { opacity: 0; } }
+@keyframes cc-smoke-rises {
+  0% { stroke-dashoffset: 60; opacity: 0; transform: translateY(3px); }
+  30% { opacity: 1; }
+  100% { stroke-dashoffset: -60; opacity: 0; transform: translateY(-9px); }
+}
+.cc-report[data-gameover='true'] .cc-veil { background: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(46, 14, 8, 0.6), rgba(3, 2, 4, 0.94) 72%); }
+.cc-report[data-gameover='true'] [data-report-boards] { display: none; }
+/* Granny's word on the dark is spoken as it opens, her subtitles at the top: room for them over the drawing. */
+.cc-report[data-gameover='true'] .cc-report-body { padding-top: max(76px, calc(env(safe-area-inset-top) + 64px)); }
+@media (max-width: 600px) {
+  .cc-report[data-gameover='true'] .cc-report-body { padding-top: max(112px, calc(env(safe-area-inset-top) + 100px)); }
+  .cc-report-fallen { width: 80px; height: 124px; }
+  .cc-report-why { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-report-fallen .cc-ember { animation: none; opacity: 0; }
+  .cc-report-fallen .cc-smoke { animation: none; stroke-dashoffset: 0; opacity: 0.45; }
+}
+
+/* The end of the story (dawn after the last hour): the credits on a page of their own, in two columns of part and name. */
+.cc-report-heading {
+  font-size: clamp(30px, 5.2vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: 0.06em; color: var(--gold-bright);
+  text-shadow: 0 0 14px rgba(255, 160, 60, 0.4), 0 2px 3px rgba(20, 8, 2, 0.85);
+}
+.cc-report-back { margin-top: 10px; }
+.cc-report[data-ending='true'] .cc-report-title { font-size: clamp(30px, 6vw, 44px); }
+/* Granny's dawn verse can still be speaking as it opens, and her subtitles sit at the top over a report: room for them. */
+.cc-report[data-ending='true'] .cc-report-body { padding-top: max(58px, calc(env(safe-area-inset-top) + 46px)); }
+/* The whole night's ledger is longer than an hour's: tighter rows (the credits above are two columns of part and name). */
+.cc-report[data-ending='true'] .cc-report-inner { gap: 8px; }
+.cc-report[data-ending='true'] .cc-report-ledger > .cc-flourish { display: none; }
+.cc-report[data-ending='true'] .cc-report-stats { gap: 4px; }
+.cc-report[data-ending='true'] .cc-report-stats li { font-size: 15px; }
+.cc-report[data-ending='true'] .cc-report-value { font-size: 18px; }
+.cc-report[data-ending='true'] .cc-report-stats li[data-tone='total'] { margin-top: 4px; padding-top: 10px; }
+.cc-report[data-ending='true'] .cc-report-stats li[data-tone='total'] .cc-report-value { font-size: 30px; }
+
+/* Short viewports keep the whole summary and its actions within reach: the ledger in two columns. */
+@media (max-height: 600px) {
+  /* (Granny's closing lines sit at the top over a report: room for them.) */
+  .cc-report-body { padding-top: max(64px, calc(env(safe-area-inset-top) + 52px)); }
+  .cc-report-inner { width: min(700px, 100%); gap: 6px; }
+  .cc-report-inner .cc-stage > * { flex-shrink: 0; }
+  .cc-report-title { font-size: 28px; }
+  .cc-report-line, .cc-report-ledger > .cc-flourish { display: none; }
+  .cc-report-fallen { width: 48px; height: 74px; margin-bottom: 0; }
+  .cc-report-verdict { font-size: 46px; }
+  .cc-report-why { font-size: 15px; }
+  .cc-report-choice { flex-direction: row; gap: 10px; margin-top: 8px; }
+  .cc-report-more { margin-top: 2px; }
+  .cc-report-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
+  .cc-report-stats li { font-size: 13px; grid-template-columns: 18px auto minmax(10px, 1fr) auto; gap: 7px; }
+  .cc-report-icon { width: 16px; height: 16px; }
+  .cc-report-icon.cc-art-icon { width: 16px; height: 18px; }
+  .cc-report-value { font-size: 16px; }
+  .cc-report-stats li[data-tone='total'] { grid-column: 1 / -1; margin-top: 4px; padding-top: 8px; }
+  .cc-report-stats li[data-tone='total'] .cc-report-value { font-size: 24px; }
+  .cc-report-actions { flex-direction: row; gap: 8px; }
+  /* (Large plaques too: the theme's `.size-large` outranked this, so NEXT HOUR stayed full size on a sideways phone.) */
+  #ui-container .cc-report .ui-button.variant-primary, #ui-container .cc.cc-report .ui-button.variant-primary.size-large { --tip: 14px; font-size: 16px; padding: 11px 40px 10px; }
+  #ui-container .cc-report .ui-button:not(.variant-primary) { --tip: 8px; font-size: 12px; padding: 8px 16px 7px; }
+  /* (Still something a finger can hit: about 38 px on a sideways phone, where the height is short.) */
+  @media (pointer: coarse) { #ui-container .cc-report .ui-button:not(.variant-primary) { padding-top: 13px; padding-bottom: 12px; } }
+  .cc-report-place, .cc-report-notice { font-size: 12px; }
+  .cc-report-notice:empty { display: none; }
+  .cc-report-heading { font-size: 24px; }
+  .cc-report-back { margin-top: 0; }
+  .cc-report[data-core='summary'] .cc-report-verdict { font-size: 30px; }
+  .cc-report-hero { margin-top: 0; }
+  .cc-report-hero-count > .cc-art-wick { width: 28px; height: 36px; }
+  .cc-report-hero-value { font-size: 44px; }
+  .cc-report-hero-label { margin-top: 2px; font-size: 10.5px; }
+}
+/*
+ * Large / desktop viewports: a wider ledger with its secondary actions in the bottom-left corner and the primary
+ * continue plaque (NEXT HOUR / PLAY ON / TRY AGAIN) in the bottom-right corner; 3-column credits at dawn.
+ */
+@media (min-width: 960px) and (min-height: 601px) {
+  .cc-report-body {
+    padding: max(28px, calc(env(safe-area-inset-top) + 20px)) max(44px, calc(env(safe-area-inset-right) + 28px)) max(28px, calc(env(safe-area-inset-bottom) + 20px)) max(44px, calc(env(safe-area-inset-left) + 28px));
+  }
+  .cc-report-inner {
+    position: relative; width: 100%; min-height: 100%; justify-content: center; gap: 14px; padding-bottom: 84px;
+  }
+  .cc-report-line { max-width: 560px; font-size: 17.5px; }
+  .cc-report-stats { max-width: 680px; gap: 10px; }
+  .cc-report-stats li { font-size: 18px; }
+  .cc-report-value { font-size: 23px; }
+  .cc-report[data-ending='true'] .cc-report-stats { max-width: 780px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 44px; }
+  .cc-report[data-ending='true'] .cc-report-stats li[data-tone='total'] { grid-column: 1 / -1; }
+  .cc-report-actions {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    flex-direction: row; justify-content: space-between; align-items: center; gap: 16px; margin-top: 0;
+  }
+  .cc-report-actions > .cc-links { order: 1; justify-content: flex-start; }
+  .cc-report-actions > [data-report-next] { order: 2; margin-left: auto; }
+  /* (The core and the credits keep their own actions under them, in the middle.) */
+  .cc-report:not([data-view='ledger']) .cc-report-inner { padding-bottom: 0; }
+}

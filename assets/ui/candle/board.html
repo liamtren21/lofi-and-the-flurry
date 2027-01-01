@@ -1,0 +1,31 @@
+<div class="cc cc-board" data-board data-open="false" data-view="all" role="dialog" aria-label="Leaderboards" aria-hidden="true">
+  <div class="cc-veil cc-board-scrim" data-board-scrim></div>
+  <div class="cc-board-sheet">
+    <div class="cc-board-head">
+      <button type="button" class="cc-board-back" data-board-back>ALL BOARDS</button>
+      <p class="cc-kicker" data-board-kicker>The village records</p>
+      <p class="cc-board-title glow" data-board-title>LEADERBOARDS</p>
+      <p class="cc-board-sub" data-board-sub></p>
+    </div>
+    <!-- Every board at a glance: filled in by LeaderboardSheet. -->
+    <div class="cc-board-all" data-board-all></div>
+    <!-- One board in full. -->
+    <div class="cc-board-one" data-board-one>
+      <div class="cc-board-tabs" role="tablist" data-board-tabs></div>
+      <div class="cc-board-columns" aria-hidden="true"><span>#</span><span>Player</span><span data-board-unit>Minis</span></div>
+      <div class="cc-board-body">
+        <ol class="cc-board-list" data-board-list></ol>
+        <p class="cc-board-state" data-board-state></p>
+      </div>
+      <ol class="cc-board-me" data-board-me></ol>
+    </div>
+    <span class="cc-flourish" aria-hidden="true"></span>
+    <form class="cc-board-name" data-board-form autocomplete="off">
+      <label class="cc-board-name-label" for="cc-board-name">YOUR NAME</label>
+      <input class="cc-board-input" id="cc-board-name" data-board-input maxlength="16" spellcheck="false" autocapitalize="words" enterkeyhint="done">
+      <button type="submit" class="cc-board-save" data-board-save>SAVE</button>
+    </form>
+    <p class="cc-board-hint" data-board-hint aria-live="polite"></p>
+    <div class="cc-board-done" data-board-done></div>
+  </div>
+</div>
